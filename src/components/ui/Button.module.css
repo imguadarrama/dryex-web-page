@@ -1,0 +1,64 @@
+/* Shared button styles for <a> and <button>. Use via buttonClassName(). */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: var(--space-3) var(--space-6);
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.whatsapp {
+  background: var(--color-whatsapp);
+  color: var(--color-whatsapp-text);
+}
+
+.primary {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.outline {
+  border-color: currentColor;
+  background: transparent;
+}
+
+/* Smaller text and padding only: min-height stays at the 48px tap target. */
+.sm {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.lg {
+  font-size: var(--text-lg);
+}
+
+/* Full width on phones, intrinsic width from md up. */
+.block {
+  width: 100%;
+}
+
+@media (min-width: 48em) {
+  .block {
+    width: auto;
+  }
+}
+
+@media (hover: hover) {
+  .whatsapp:hover {
+    background: var(--color-whatsapp-hover);
+  }
+
+  .primary:hover {
+    opacity: 0.9;
+  }
+}

@@ -1,0 +1,23 @@
+@AGENTS.md
+
+# Dryex — landing page
+
+Lead-gen site for a drywall company: every CTA sends the visitor to WhatsApp for a quote.
+Next.js (App Router) + TypeScript + CSS Modules. Static export to Cloudflare Pages.
+
+## Commands
+- `npm run dev` / `npm run build` (outputs `out/`) / `npm start` (serves `out/`) / `npm run lint` / `npm run typecheck`
+
+## Rules
+- **Static export only** (`output: "export"`): no API routes, Server Actions, `cookies()`, ISR, redirects/headers in config, or `next/image` optimization. Keep `cacheComponents` off. Response headers go in `public/_headers`.
+- **Mobile first**: base CSS targets phones; use `min-width` media queries only (md 48em, lg 64em). Touch targets ≥ 48px.
+- **Server Components by default.** Client code only in small islands (`components/analytics/TrackedLink.tsx`).
+- **All UI text is Spanish (es-MX)** and lives in `src/content/`, never hardcoded in components.
+- **Business data** (name, URL, WhatsApp, address, assets) only in `src/config/site.ts`.
+- **Every WhatsApp CTA uses `WhatsAppLink`** (tracks `whatsapp_click` with `cta_location`). New events go in the `AnalyticsEvents` type in `src/lib/analytics.ts`; tags are configured in GTM, not in code.
+- **Design tokens** only in `src/styles/globals.css`.
+- **Semantic HTML**: one `<h1>` per page, sections via `Section` (`<section aria-labelledby>` + `<h2>`). Metadata via `buildPageMetadata()`, JSON-LD via `<JsonLd>` (`src/lib/seo.ts`).
+- New routes: add to `routes` in `src/app/sitemap.ts`.
+
+## Env (`.env.example`)
+`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_GTM_ID`. They're inlined at build time, so rebuild after changing them. `src/config/env.ts` validates them: production builds fail when the site URL or WhatsApp number (52 + 10 digits) is missing or malformed.

@@ -1,0 +1,16 @@
+.main {
+  padding-block: var(--section-py);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  max-width: 32rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.content h1 {
+  font-size: var(--text-2xl);
+}

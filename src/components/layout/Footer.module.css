@@ -1,0 +1,49 @@
+.footer {
+  /* Extra bottom space so the floating button never covers content. */
+  padding-block: var(--space-12) calc(var(--space-12) + 3.5rem);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  /* The default focus ring is primary-colored and would vanish on this background. */
+  --color-focus: var(--color-primary-contrast);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.brand {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+.muted {
+  opacity: 0.85;
+}
+
+.contact {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+}
+
+.copy {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  font-size: var(--text-sm);
+  opacity: 0.85;
+}
+
+@media (min-width: 48em) {
+  .grid {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}

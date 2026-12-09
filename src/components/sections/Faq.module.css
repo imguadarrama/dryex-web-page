@@ -1,0 +1,52 @@
+.list {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 48rem;
+}
+
+.item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--tap-target);
+  padding: var(--space-4) var(--space-6);
+  cursor: pointer;
+  list-style: none;
+}
+
+.question::-webkit-details-marker {
+  display: none;
+}
+
+.questionText {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+/* Decorative: the empty alt text keeps it out of the accessible name.
+   The first declaration is the fallback for browsers without alt-text support. */
+.question::after {
+  content: "+";
+  content: "+" / "";
+  flex-shrink: 0;
+  font-size: var(--text-xl);
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.item[open] .question::after {
+  content: "−";
+  content: "−" / "";
+}
+
+.answer {
+  padding: 0 var(--space-6) var(--space-4);
+  color: var(--color-text-muted);
+}

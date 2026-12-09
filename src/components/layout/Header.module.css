@@ -1,0 +1,54 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgb(255 255 255 / 0.95);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--header-height);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* Hidden on phones: the page is short and the CTA is what matters. */
+.nav {
+  display: none;
+}
+
+@media (min-width: 48em) {
+  .nav {
+    display: block;
+    margin-left: auto;
+  }
+
+  .navList {
+    display: flex;
+    gap: var(--space-6);
+  }
+
+  .navLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .navLink:hover {
+    color: var(--color-primary);
+  }
+}
