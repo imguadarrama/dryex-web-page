@@ -9,6 +9,13 @@ export function Process() {
   return (
     <Section heading={processSection}>
       <div className={styles.layout}>
+        <ol className={styles.steps}>
+          {processSteps.map((step) => (
+            <li key={step.title} className={styles.step}>
+              <ItemText title={step.title} description={step.description} />
+            </li>
+          ))}
+        </ol>
         {/* Decorative, lg only (lazy: never downloaded while hidden on phones). */}
         <div className={styles.media}>
           <Image
@@ -19,13 +26,6 @@ export function Process() {
             className={styles.image}
           />
         </div>
-        <ol className={styles.steps}>
-          {processSteps.map((step) => (
-            <li key={step.title} className={styles.step}>
-              <ItemText title={step.title} description={step.description} />
-            </li>
-          ))}
-        </ol>
       </div>
     </Section>
   );

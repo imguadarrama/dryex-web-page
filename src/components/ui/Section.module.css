@@ -2,30 +2,18 @@
   padding-block: var(--section-py);
 }
 
-.default {
-  background: var(--color-bg);
-}
-
-.muted {
-  background: var(--color-surface);
-}
-
-.dark {
-  background: var(--color-dark-bg);
-}
-
-/* Edge to edge on phones so full-width buttons keep a single line; rounded card from md up. */
+/* Edge to edge on phones so full-width buttons keep a single line; rounded panel from md up. */
 .panel {
   margin-inline: calc(var(--gutter) * -1);
   padding: var(--space-12) var(--gutter);
-  background: var(--color-dark-surface);
+  background: var(--color-dark-bg);
 }
 
 @media (min-width: 48em) {
   .panel {
     margin-inline: 0;
-    padding-inline: var(--space-12);
-    border-radius: var(--radius-lg);
+    padding: var(--space-12);
+    border-radius: var(--radius-xl);
   }
 }
 
@@ -40,7 +28,7 @@
 }
 
 .eyebrow {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
 }
 
 .title {
@@ -51,4 +39,47 @@
   margin-top: var(--space-3);
   font-size: var(--text-lg);
   color: var(--color-text-muted);
+}
+
+.action {
+  display: flex;
+  margin-top: var(--space-8);
+}
+
+/* Heading-only sections (closing CTA): the header margin already separates them. */
+.header + .action {
+  margin-top: 0;
+}
+
+.center .action {
+  justify-content: center;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+/* Heading on the left, CTA on the right, content full width below. */
+@media (min-width: 64em) {
+  .withAside {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "header action"
+      "content content";
+    align-items: end;
+    column-gap: var(--space-8);
+  }
+
+  .withAside .header {
+    grid-area: header;
+  }
+
+  .withAside .content {
+    grid-area: content;
+  }
+
+  .withAside .action {
+    grid-area: action;
+    margin-top: 0;
+    margin-bottom: var(--space-8);
+  }
 }

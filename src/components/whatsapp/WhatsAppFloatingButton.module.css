@@ -11,8 +11,8 @@
   width: var(--floating-button-size);
   height: var(--floating-button-size);
   border-radius: var(--radius-full);
-  background: var(--color-whatsapp);
-  color: var(--color-whatsapp-text);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
   box-shadow: var(--shadow);
   font-weight: 700;
   text-decoration: none;

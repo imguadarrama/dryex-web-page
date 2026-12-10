@@ -9,17 +9,14 @@
   border: 2px solid transparent;
   border-radius: var(--radius-full);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.whatsapp {
-  background: var(--color-whatsapp);
-  color: var(--color-whatsapp-text);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .primary {
@@ -54,11 +51,11 @@
 }
 
 @media (hover: hover) {
-  .whatsapp:hover {
-    background: var(--color-whatsapp-hover);
+  .primary:hover {
+    background: var(--color-primary-hover);
   }
 
-  .primary:hover {
-    opacity: 0.9;
+  .outline:hover {
+    background: var(--color-surface);
   }
 }

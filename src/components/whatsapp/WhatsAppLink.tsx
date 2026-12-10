@@ -4,6 +4,7 @@ import type { CtaLocation } from "@/lib/analytics";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { buttonClassName, type ButtonStyleProps } from "@/components/ui/button";
+import { ArrowIcon } from "@/components/icons/ArrowIcon";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 interface WhatsAppLinkProps extends ButtonStyleProps {
@@ -13,6 +14,8 @@ interface WhatsAppLinkProps extends ButtonStyleProps {
   /** Overrides the button styles entirely (e.g. floating button). */
   className?: string;
   ariaLabel?: string;
+  /** Adds a trailing arrow (decorative). */
+  arrow?: boolean;
 }
 
 // Every WhatsApp CTA must use this component so each click is tracked as a conversion.
@@ -21,6 +24,7 @@ export function WhatsAppLink({
   children,
   className,
   ariaLabel,
+  arrow = false,
   ...styleProps
 }: WhatsAppLinkProps) {
   return (
@@ -35,6 +39,7 @@ export function WhatsAppLink({
     >
       <WhatsAppIcon />
       {children}
+      {arrow && <ArrowIcon />}
     </TrackedLink>
   );
 }
