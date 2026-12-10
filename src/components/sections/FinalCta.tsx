@@ -5,7 +5,7 @@ import styles from "./FinalCta.module.css";
 
 export function FinalCta() {
   return (
-    <Section heading={finalCtaSection} tone="muted" align="center">
+    <Section heading={finalCtaSection} align="center" panel>
       <div className={styles.action}>
         <WhatsAppLink location="final_cta" size="lg" block>
           {cta.primary}

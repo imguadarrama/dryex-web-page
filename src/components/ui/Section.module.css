@@ -10,6 +10,25 @@
   background: var(--color-surface);
 }
 
+.dark {
+  background: var(--color-dark-bg);
+}
+
+/* Edge to edge on phones so full-width buttons keep a single line; rounded card from md up. */
+.panel {
+  margin-inline: calc(var(--gutter) * -1);
+  padding: var(--space-12) var(--gutter);
+  background: var(--color-dark-surface);
+}
+
+@media (min-width: 48em) {
+  .panel {
+    margin-inline: 0;
+    padding-inline: var(--space-12);
+    border-radius: var(--radius-lg);
+  }
+}
+
 .header {
   max-width: 40rem;
   margin-bottom: var(--space-8);

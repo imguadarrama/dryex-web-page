@@ -1,10 +1,7 @@
 .footer {
   /* Extra bottom space so the floating button never covers content. */
   padding-block: var(--space-12) calc(var(--space-12) + 3.5rem);
-  background: var(--color-primary);
-  color: var(--color-primary-contrast);
-  /* The default focus ring is primary-colored and would vanish on this background. */
-  --color-focus: var(--color-primary-contrast);
+  background: var(--color-dark-bg);
 }
 
 .grid {

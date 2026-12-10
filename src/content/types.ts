@@ -1,3 +1,5 @@
+import type { FeatureIconName } from "@/components/icons/FeatureIcon";
+
 export interface SectionHeading {
   id: string;
   eyebrow?: string;
@@ -8,6 +10,18 @@ export interface SectionHeading {
 export interface TitledItem {
   title: string;
   description: string;
+  icon?: FeatureIconName;
+}
+
+export interface ImageContent {
+  src: string;
+  alt: string;
+}
+
+export interface Project extends TitledItem {
+  /** Short label shown over the photo (type of job). */
+  tag: string;
+  image: ImageContent;
 }
 
 export interface FaqItem {

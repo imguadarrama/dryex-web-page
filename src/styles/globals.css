@@ -8,10 +8,17 @@
   /* Colors */
   --color-bg: #ffffff;
   --color-surface: #f4f6f8;
-  --color-text: #1a1d23;
+  --color-text: #111924;
   --color-text-muted: #545b68;
-  --color-primary: #1f3a5f;
+  --color-primary: #294f79;
   --color-primary-contrast: #ffffff;
+  --color-accent: var(--color-primary); /* eyebrows, icons, step numbers */
+  /* Dark sections. Primary is only 2:1 on these, so wrap them in
+     [data-tone="dark"] (below) instead of using these tokens directly for text. */
+  --color-dark-bg: #111924;
+  --color-dark-surface: #1c293a;
+  --color-text-on-dark: #ffffff;
+  --color-text-muted-on-dark: #b8c2cf;
   --color-border: #dde2e8;
   --color-whatsapp: #25d366;
   --color-whatsapp-hover: #1ebe5a;
@@ -42,6 +49,7 @@
   --gutter: 1rem;
   --header-height: 4rem;
   --radius: 0.75rem;
+  --radius-lg: 1.25rem;
   --radius-full: 999px;
   --tap-target: 3rem; /* 48px minimum touch target */
   --shadow: 0 4px 16px rgb(0 0 0 / 0.08);
@@ -51,6 +59,17 @@
   :root {
     --gutter: 2rem;
   }
+}
+
+/* Dark surfaces (hero, dark sections, panels, footer): remaps the text tokens
+   so every component inside adapts without dark-specific styles. */
+[data-tone="dark"] {
+  --color-text: var(--color-text-on-dark);
+  --color-text-muted: var(--color-text-muted-on-dark);
+  --color-accent: var(--color-text-muted-on-dark);
+  --color-border: rgb(255 255 255 / 0.14);
+  --color-focus: var(--color-text-on-dark);
+  color: var(--color-text);
 }
 
 /* Reset */

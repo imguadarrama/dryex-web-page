@@ -8,7 +8,7 @@ export function Footer() {
   const { address, contact, areaServed, name, description } = siteConfig;
 
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} data-tone="dark">
       <Container>
         <div className={styles.grid}>
           <div>

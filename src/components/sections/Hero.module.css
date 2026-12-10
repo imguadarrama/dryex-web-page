@@ -1,12 +1,47 @@
+/* Full-bleed photo with a dark overlay. Text sits at the bottom on phones
+   (photo visible above it) and on the left from lg up. All hero text is white:
+   the overlay is lighter where it fades, and the muted gray could fail on a bright photo. */
 .hero {
-  padding-block: var(--space-12) var(--section-py);
-  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg) 100%);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: min(44rem, 88svh);
+  padding-block: var(--space-12);
+  overflow: hidden;
+  background: var(--color-dark-bg);
+}
+
+.media {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-dark-bg) 96%, transparent) 55%,
+    color-mix(in srgb, var(--color-dark-bg) 40%, transparent)
+  );
 }
 
 .content {
   display: grid;
   gap: var(--space-4);
   max-width: 44rem;
+}
+
+.eyebrow {
+  justify-self: start;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  letter-spacing: 0.03em;
+  color: var(--color-text);
 }
 
 .title {
@@ -17,7 +52,6 @@
 .subtitle {
   margin-bottom: var(--space-2);
   font-size: var(--text-lg);
-  color: var(--color-text-muted);
 }
 
 .highlights {
@@ -35,7 +69,6 @@
 
 .check {
   flex-shrink: 0;
-  color: var(--color-primary);
 }
 
 @media (min-width: 48em) {
@@ -46,5 +79,19 @@
   .highlights {
     grid-auto-flow: column;
     gap: var(--space-6);
+  }
+}
+
+@media (min-width: 64em) {
+  .hero {
+    align-items: center;
+  }
+
+  .hero::before {
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-dark-bg) 92%, transparent) 40%,
+      color-mix(in srgb, var(--color-dark-bg) 35%, transparent)
+    );
   }
 }

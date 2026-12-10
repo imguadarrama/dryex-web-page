@@ -1,14 +1,16 @@
 import { siteConfig } from "@/config/site";
-import type { FaqItem, SectionHeading, TitledItem } from "./types";
+import type { FaqItem, Project, SectionHeading, TitledItem } from "./types";
 
 // Draft copy (es-MX). Replace with the final texts.
 const city = siteConfig.address.locality;
+const photos = siteConfig.assets.photos;
 
 export const whatsappMessage =
   "Hola Dryex, me gustaría solicitar una cotización para un trabajo de tablaroca.";
 
 export const navigation = [
   { label: "Servicios", href: "/#servicios" },
+  { label: "Proyectos", href: "/#proyectos" },
   { label: "Proceso", href: "/#proceso" },
   { label: "Preguntas", href: "/#preguntas" },
 ] as const;
@@ -72,6 +74,41 @@ export const services: TitledItem[] = [
   },
 ];
 
+export const projectsSection: SectionHeading = {
+  id: "proyectos",
+  eyebrow: "Proyectos",
+  title: "Trabajos recientes",
+  intro: "Cada proyecto se entrega limpio, a tiempo y listo para pintar.",
+};
+
+// TODO: placeholder projects. Replace texts and photos with real Dryex jobs before launch.
+export const projects: Project[] = [
+  {
+    tag: "Muro divisorio",
+    title: "Home office en la sala",
+    description: "Muro con puerta para separar un espacio de trabajo, con acabado listo para pintar.",
+    image: { src: photos.projects.partition, alt: "Muro divisorio de tablaroca terminado en una sala" },
+  },
+  {
+    tag: "Plafón",
+    title: "Plafón con luz indirecta",
+    description: "Plafón corrido con cajillo perimetral para iluminación LED.",
+    image: { src: photos.projects.ceiling, alt: "Plafón de tablaroca con iluminación indirecta" },
+  },
+  {
+    tag: "Remodelación",
+    title: "Librero a la medida",
+    description: "Repisas y nichos de tablaroca integrados al muro de la recámara.",
+    image: { src: photos.projects.shelving, alt: "Librero con nichos de tablaroca en una recámara" },
+  },
+  {
+    tag: "Exterior",
+    title: "Muro de terraza",
+    description: "Tablacemento resistente a la humedad para un área exterior.",
+    image: { src: photos.projects.exterior, alt: "Muro exterior de tablacemento en una terraza" },
+  },
+];
+
 export const processSection: SectionHeading = {
   id: "proceso",
   eyebrow: "Cómo trabajamos",
@@ -104,10 +141,10 @@ export const whyUsSection: SectionHeading = {
 };
 
 export const benefits: TitledItem[] = [
-  { title: "Precio justo", description: "Cotizaciones claras, sin costos ocultos." },
-  { title: "Puntualidad", description: "Respetamos los tiempos de entrega acordados." },
-  { title: "Limpieza", description: "Protegemos tu espacio y retiramos los residuos." },
-  { title: "Garantía", description: "Respaldamos nuestro trabajo por escrito." },
+  { icon: "price", title: "Precio justo", description: "Cotizaciones claras, sin costos ocultos." },
+  { icon: "clock", title: "Puntualidad", description: "Respetamos los tiempos de entrega acordados." },
+  { icon: "clean", title: "Limpieza", description: "Protegemos tu espacio y retiramos los residuos." },
+  { icon: "shield", title: "Garantía", description: "Respaldamos nuestro trabajo por escrito." },
 ];
 
 export const faqSection: SectionHeading = {

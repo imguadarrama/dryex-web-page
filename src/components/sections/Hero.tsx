@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { siteConfig } from "@/config/site";
 import { cta, hero } from "@/content/home";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -7,10 +9,20 @@ import styles from "./Hero.module.css";
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className={styles.hero}>
+    <section aria-labelledby="hero-title" className={styles.hero} data-tone="dark">
+      {/* Decorative backdrop: the headline carries the meaning. */}
+      <Image
+        src={siteConfig.assets.photos.hero}
+        alt=""
+        fill
+        preload
+        fetchPriority="high"
+        sizes="100vw"
+        className={styles.media}
+      />
       <Container>
         <div className={styles.content}>
-          <Eyebrow>{hero.eyebrow}</Eyebrow>
+          <Eyebrow className={styles.eyebrow}>{hero.eyebrow}</Eyebrow>
           <h1 id="hero-title" className={styles.title}>
             {hero.title}
           </h1>

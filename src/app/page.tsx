@@ -4,6 +4,7 @@ import { buildFaqJsonLd, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Hero } from "@/components/sections/Hero";
 import { Services } from "@/components/sections/Services";
+import { Projects } from "@/components/sections/Projects";
 import { Process } from "@/components/sections/Process";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { Faq } from "@/components/sections/Faq";
@@ -16,6 +17,7 @@ export default function HomePage() {
     <main>
       <Hero />
       <Services />
+      <Projects />
       <Process />
       <WhyUs />
       <Faq />

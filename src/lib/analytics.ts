@@ -1,7 +1,14 @@
 // Provider-agnostic event tracking. Events go to the GTM dataLayer; GA4, Google Ads,
 // Meta Pixel, etc. are configured inside GTM, not in code.
 
-export type CtaLocation = "header" | "hero" | "final_cta" | "footer" | "floating" | "not_found";
+export type CtaLocation =
+  | "header"
+  | "hero"
+  | "projects"
+  | "final_cta"
+  | "footer"
+  | "floating"
+  | "not_found";
 
 // Add new events here; params are type-checked at every call site.
 export type AnalyticsEvents = {
