@@ -1,58 +1,20 @@
-.grid {
-  display: grid;
-  gap: var(--space-4);
-}
-
 .card {
   padding: var(--space-6);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
 }
 
-.title {
-  margin-bottom: var(--space-2);
-  font-size: var(--text-lg);
+.featured {
+  background: var(--color-dark-bg);
 }
 
-.description {
-  color: var(--color-text-muted);
-}
-
-/* Numbered steps */
-.ordered {
-  counter-reset: step;
-}
-
-.ordered .card {
-  counter-increment: step;
-}
-
-.ordered .card::before {
-  content: counter(step);
+.icon {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-bottom: var(--space-3);
+  width: var(--tap-target);
+  height: var(--tap-target);
+  margin-bottom: var(--space-6);
   border-radius: var(--radius-full);
-  background: var(--color-primary);
-  color: var(--color-primary-contrast);
-  font-weight: 700;
-}
-
-@media (min-width: 48em) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 64em) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .ordered {
-    grid-template-columns: repeat(4, 1fr);
-  }
+  background: var(--color-surface-cool);
+  color: var(--color-accent);
 }

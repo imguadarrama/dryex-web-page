@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { cta, notFound } from "@/content/home";
+import { cta, notFound } from "@/content/common";
 import { buildPageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { buttonClassName } from "@/components/ui/button";

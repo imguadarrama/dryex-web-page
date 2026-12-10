@@ -1,34 +1,9 @@
 import { siteConfig } from "@/config/site";
-import type { FaqItem, SectionHeading, TitledItem } from "./types";
+import type { FaqItem, Feature, Project, SectionHeading, TitledItem } from "./types";
 
-// Draft copy (es-MX). Replace with the final texts.
+// Home page copy (es-MX). Draft: replace with the final texts.
 const city = siteConfig.address.locality;
-
-export const whatsappMessage =
-  "Hola Dryex, me gustaría solicitar una cotización para un trabajo de tablaroca.";
-
-export const navigation = [
-  { label: "Servicios", href: "/#servicios" },
-  { label: "Proceso", href: "/#proceso" },
-  { label: "Preguntas", href: "/#preguntas" },
-] as const;
-
-export const header = {
-  homeLinkLabel: `${siteConfig.name} - Inicio`,
-  navLabel: "Principal",
-} as const;
-
-export const footer = {
-  serviceAreaLabel: "Atendemos:",
-  rights: "Todos los derechos reservados.",
-} as const;
-
-export const cta = {
-  primary: "Cotiza gratis por WhatsApp",
-  short: "Cotizar",
-  // Must contain `short` (the visible label from md up) for voice control.
-  floatingLabel: "Cotizar por WhatsApp",
-} as const;
+const photos = siteConfig.assets.photos;
 
 export const hero = {
   eyebrow: `Especialistas en tablaroca en ${city}`,
@@ -45,7 +20,7 @@ export const servicesSection: SectionHeading = {
   intro: "Nos encargamos de todo: material, instalación y acabado listo para pintar.",
 };
 
-export const services: TitledItem[] = [
+export const services: Feature[] = [
   {
     title: "Muros divisorios",
     description: "Crea recámaras, oficinas o cuartos de servicio sin obra negra ni escombro.",
@@ -69,6 +44,41 @@ export const services: TitledItem[] = [
   {
     title: "Reparaciones",
     description: "Resanes, grietas, humedad y daños en muros o plafones existentes.",
+  },
+];
+
+export const projectsSection: SectionHeading = {
+  id: "proyectos",
+  eyebrow: "Proyectos",
+  title: "Trabajos recientes",
+  intro: "Cada proyecto se entrega limpio, a tiempo y listo para pintar.",
+};
+
+// TODO: placeholder projects. Replace texts and photos with real Dryex jobs before launch.
+export const projects: Project[] = [
+  {
+    tag: "Muro divisorio",
+    title: "Home office en la sala",
+    description: "Muro con puerta para separar un espacio de trabajo, con acabado listo para pintar.",
+    image: { src: photos.projects.partition, alt: "Muro divisorio de tablaroca terminado en una sala" },
+  },
+  {
+    tag: "Plafón",
+    title: "Plafón con luz indirecta",
+    description: "Plafón corrido con cajillo perimetral para iluminación LED.",
+    image: { src: photos.projects.ceiling, alt: "Plafón de tablaroca con iluminación indirecta" },
+  },
+  {
+    tag: "Remodelación",
+    title: "Librero a la medida",
+    description: "Repisas y nichos de tablaroca integrados al muro de la recámara.",
+    image: { src: photos.projects.shelving, alt: "Librero con nichos de tablaroca en una recámara" },
+  },
+  {
+    tag: "Exterior",
+    title: "Muro de terraza",
+    description: "Tablacemento resistente a la humedad para un área exterior.",
+    image: { src: photos.projects.exterior, alt: "Muro exterior de tablacemento en una terraza" },
   },
 ];
 
@@ -103,11 +113,11 @@ export const whyUsSection: SectionHeading = {
   title: "Calidad que se nota en cada acabado",
 };
 
-export const benefits: TitledItem[] = [
-  { title: "Precio justo", description: "Cotizaciones claras, sin costos ocultos." },
-  { title: "Puntualidad", description: "Respetamos los tiempos de entrega acordados." },
-  { title: "Limpieza", description: "Protegemos tu espacio y retiramos los residuos." },
-  { title: "Garantía", description: "Respaldamos nuestro trabajo por escrito." },
+export const benefits: Feature[] = [
+  { icon: "price", title: "Precio justo", description: "Cotizaciones claras, sin costos ocultos." },
+  { icon: "clock", title: "Puntualidad", description: "Respetamos los tiempos de entrega acordados." },
+  { icon: "clean", title: "Limpieza", description: "Protegemos tu espacio y retiramos los residuos." },
+  { icon: "shield", title: "Garantía", description: "Respaldamos nuestro trabajo por escrito." },
 ];
 
 export const faqSection: SectionHeading = {
@@ -146,8 +156,10 @@ export const finalCtaSection: SectionHeading = {
   intro: "Envíanos un mensaje y recibe tu cotización gratis hoy mismo.",
 };
 
-export const notFound = {
-  title: "Página no encontrada",
-  description: "La página que buscas no existe o fue movida.",
-  backHome: "Volver al inicio",
-} as const;
+// Hrefs come from the section ids so renaming a section can't break the nav.
+export const navigation = [
+  { label: "Servicios", href: `/#${servicesSection.id}` },
+  { label: "Proyectos", href: `/#${projectsSection.id}` },
+  { label: "Proceso", href: `/#${processSection.id}` },
+  { label: "Preguntas", href: `/#${faqSection.id}` },
+] as const;

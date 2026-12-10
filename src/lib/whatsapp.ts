@@ -1,6 +1,5 @@
 import { siteConfig } from "@/config/site";
 
-export function buildWhatsAppUrl(message?: string): string {
-  const base = `https://wa.me/${siteConfig.contact.whatsappNumber}`;
-  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

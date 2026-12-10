@@ -1,0 +1,58 @@
+.media {
+  display: none;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-2);
+  counter-reset: step;
+}
+
+/* Number in its own column on a rounded row. */
+.step {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  column-gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  counter-increment: step;
+}
+
+/* Step 1 is the CTA ("write to us"), so it gets the selected-row highlight. */
+.step:first-child {
+  background: var(--color-highlight);
+}
+
+/* Decorative: the <ol> already announces the position.
+   The first declaration is the fallback for browsers without alt-text support. */
+.step::before {
+  content: counter(step, decimal-leading-zero);
+  content: counter(step, decimal-leading-zero) / "";
+  grid-row: span 2;
+  font-size: var(--text-xl);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--color-accent);
+}
+
+@media (min-width: 64em) {
+  .layout {
+    display: grid;
+    grid-template-columns: 6fr 5fr;
+    align-items: center;
+    gap: var(--space-12);
+  }
+
+  .media {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+  }
+
+  .image {
+    object-fit: cover;
+  }
+}

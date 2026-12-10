@@ -4,28 +4,70 @@
  * inside @media, so use these literal values):
  *   md: 48em (768px)   lg: 64em (1024px)
  */
+/* Brand palette. Components use the semantic tokens below, never these directly. */
 :root {
-  /* Colors */
-  --color-bg: #ffffff;
-  --color-surface: #f4f6f8;
-  --color-text: #1a1d23;
-  --color-text-muted: #545b68;
-  --color-primary: #1f3a5f;
-  --color-primary-contrast: #ffffff;
-  --color-border: #dde2e8;
-  --color-whatsapp: #25d366;
-  --color-whatsapp-hover: #1ebe5a;
-  --color-whatsapp-text: #06301a;
-  --color-focus: var(--color-primary); /* override on dark backgrounds */
+  --ink: #141529;
+  --charcoal: #2d2d2b;
+  --navy: #394b7d;
+  --brown: #6f5f48;
+  --stone: #7b797a;
+  --mist: #c2cdd1;
+  --sand: #e6e2df;
+  --white: #ffffff;
+}
+
+/* Semantic color tokens for light surfaces (the default). [data-tone="light"]
+   restores them inside a dark area (e.g. light chips over the hero photo).
+   Contrast (WCAG): text 15.9:1 on bg / 13.9:1 on surface; muted 7.7:1 / 6.8:1;
+   accent 7.5:1 / 6.6:1; white on primary 6.2:1, on primary-hover 7.3:1. */
+:root,
+[data-tone="light"] {
+  --color-bg: color-mix(in srgb, var(--sand) 50%, var(--white)); /* #f3f1ef */
+  --color-surface: var(--sand); /* cards, FAQ items, chips */
+  --color-surface-cool: var(--mist); /* icon chips */
+  --color-highlight: color-mix(
+    in srgb,
+    var(--brown) 14%,
+    var(--sand)
+  ); /* selected row */
+  --color-text: var(--ink);
+  --color-text-muted: color-mix(
+    in srgb,
+    var(--charcoal) 60%,
+    var(--stone)
+  ); /* #4c4b4b */
+  --color-accent: var(--navy); /* eyebrows, icons, step numbers, hover links */
+  --color-border: color-mix(
+    in srgb,
+    var(--stone) 30%,
+    transparent
+  ); /* hairlines */
+  --color-border-strong: var(--stone); /* outlined controls: 3.8:1 on bg */
+  --color-focus: var(--navy);
+}
+
+:root {
+  /* Fixed colors: same on light and dark surfaces. */
+  --color-primary: var(--brown); /* every CTA (all are WhatsApp links) */
+  --color-primary-hover: color-mix(in srgb, var(--brown) 80%, var(--charcoal));
+  --color-primary-contrast: var(--white);
+  --color-dark-bg: var(--charcoal); /* dark panels, footer, featured card */
+  --color-dark-surface: color-mix(in srgb, var(--charcoal) 85%, var(--stone));
+  --color-text-on-dark: var(--sand); /* 10.7:1 on dark-bg */
+  --color-text-muted-on-dark: var(
+    --mist
+  ); /* 8.5:1 on dark-bg, 7.2:1 on dark-surface */
 
   /* Typography (fluid) */
-  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans:
+    var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --text-2xl: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
-  --text-3xl: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  --text-2xl: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-3xl: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -38,19 +80,39 @@
   --section-py: clamp(3rem, 2rem + 4vw, 6rem);
 
   /* Layout */
-  --container-max: 72rem;
+  --container-max: 76rem;
   --gutter: 1rem;
   --header-height: 4rem;
-  --radius: 0.75rem;
+  --radius: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem; /* hero, dark panels */
   --radius-full: 999px;
   --tap-target: 3rem; /* 48px minimum touch target */
-  --shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+  --floating-button-size: 3.5rem;
+  --shadow: 0 8px 24px color-mix(in srgb, var(--charcoal) 14%, transparent);
 }
 
 @media (min-width: 48em) {
   :root {
     --gutter: 2rem;
   }
+}
+
+/* Dark surfaces (hero, dark panels, featured card, footer): remaps the semantic
+   tokens so every component inside adapts without dark-specific styles. */
+[data-tone="dark"] {
+  --color-surface: var(--color-dark-surface);
+  --color-surface-cool: var(--color-dark-surface);
+  --color-text: var(--color-text-on-dark);
+  --color-text-muted: var(--color-text-muted-on-dark);
+  --color-accent: var(--mist);
+  --color-border: color-mix(in srgb, var(--sand) 18%, transparent);
+  --color-border-strong: var(--mist);
+  --color-focus: var(--sand);
+}
+
+[data-tone] {
+  color: var(--color-text);
 }
 
 /* Reset */
@@ -83,8 +145,18 @@ body {
 h1,
 h2,
 h3 {
-  line-height: 1.2;
+  line-height: 1.15;
   text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-weight: 600;
 }
 
 p {

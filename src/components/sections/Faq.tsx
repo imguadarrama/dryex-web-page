@@ -5,7 +5,7 @@ import styles from "./Faq.module.css";
 // Native <details> accordion: accessible and zero JavaScript.
 export function Faq() {
   return (
-    <Section heading={faqSection} tone="muted">
+    <Section heading={faqSection}>
       <div className={styles.list}>
         {faqs.map((faq) => (
           <details key={faq.question} className={styles.item}>

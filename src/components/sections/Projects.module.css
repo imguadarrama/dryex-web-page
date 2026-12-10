@@ -1,0 +1,43 @@
+/* Tall photo card: tag on top, text on a charcoal fade at the bottom. */
+.card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-dark-surface);
+}
+
+.image {
+  z-index: -1;
+  object-fit: cover;
+}
+
+.tag {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+/* The fade is solid (92%) behind the text, so it stays readable on any photo. */
+.body {
+  padding: var(--space-12) var(--space-4) var(--space-4);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-dark-bg) 92%, transparent) 65%,
+    transparent
+  );
+}
+
+@media (min-width: 64em) {
+  .card {
+    aspect-ratio: 3 / 4;
+  }
+}

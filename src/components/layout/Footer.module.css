@@ -1,10 +1,7 @@
 .footer {
   /* Extra bottom space so the floating button never covers content. */
-  padding-block: var(--space-12) calc(var(--space-12) + 3.5rem);
-  background: var(--color-primary);
-  color: var(--color-primary-contrast);
-  /* The default focus ring is primary-colored and would vanish on this background. */
-  --color-focus: var(--color-primary-contrast);
+  padding-block: var(--space-12) calc(var(--space-12) + var(--floating-button-size));
+  background: var(--color-dark-bg);
 }
 
 .grid {
@@ -15,11 +12,11 @@
 .brand {
   margin-bottom: var(--space-2);
   font-size: var(--text-xl);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .muted {
-  opacity: 0.85;
+  color: var(--color-text-muted);
 }
 
 .contact {
@@ -37,9 +34,9 @@
 .copy {
   margin-top: var(--space-8);
   padding-top: var(--space-6);
-  border-top: 1px solid rgb(255 255 255 / 0.2);
+  border-top: 1px solid var(--color-border);
   font-size: var(--text-sm);
-  opacity: 0.85;
+  color: var(--color-text-muted);
 }
 
 @media (min-width: 48em) {

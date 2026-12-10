@@ -10,22 +10,35 @@ export const siteConfig = {
   title: "Dryex | Instalación de tablaroca y drywall",
   description:
     "Instalación de muros, plafones y remodelaciones con tablaroca (drywall). Trabajo limpio, rápido y garantizado. Pide tu cotización gratis por WhatsApp.",
-  themeColor: "#1f3a5f",
+  // Mirror --color-bg in globals.css (CSS and TS can't share values).
+  themeColor: "#f3f1ef",
+  backgroundColor: "#f3f1ef",
   // Static files in /public (replace with real assets when available).
   assets: {
     icon: "/icon.svg",
     appleIcon: "/apple-touch-icon.png",
     ogImage: "/og-image.png",
+    // TODO: placeholders. Replace with real Dryex photos (WebP/AVIF, same aspect ratio).
+    photos: {
+      hero: "/images/placeholders/hero.svg", // 16:9
+      process: "/images/placeholders/process.svg", // 4:5
+      projects: {
+        partition: "/images/placeholders/project-partition.svg", // 3:4 portrait (cropped to 4:5 on phones)
+        ceiling: "/images/placeholders/project-ceiling.svg",
+        shelving: "/images/placeholders/project-shelving.svg",
+        exterior: "/images/placeholders/project-exterior.svg",
+      },
+    },
   },
   contact: {
     whatsappNumber: env.whatsappNumber,
     email: "contacto@dryex.mx",
   },
   address: {
-    locality: "Ciudad de México",
-    region: "CDMX",
+    locality: "Saltillo",
+    region: "Coahuila",
     country: "MX",
     countryName: "México",
   },
-  areaServed: ["Ciudad de México", "Estado de México"],
+  areaServed: ["Saltillo", "Ramos Arizpe", "Arteaga"],
 } as const;

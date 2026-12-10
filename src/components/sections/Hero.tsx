@@ -1,28 +1,58 @@
-import { cta, hero } from "@/content/home";
+import Image from "next/image";
+import { siteConfig } from "@/config/site";
+import { cta } from "@/content/common";
+import { hero, projects, projectsSection } from "@/content/home";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { CheckIcon } from "@/components/icons/CheckIcon";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
 import styles from "./Hero.module.css";
+
+// Preview cards over the photo (lg only) that jump to the projects gallery.
+const previews = projects.slice(0, 2);
 
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className={styles.hero}>
       <Container>
-        <div className={styles.content}>
-          <Eyebrow>{hero.eyebrow}</Eyebrow>
-          <h1 id="hero-title" className={styles.title}>
-            {hero.title}
-          </h1>
-          <p className={styles.subtitle}>{hero.subtitle}</p>
-          <WhatsAppLink location="hero" size="lg" block>
-            {cta.primary}
-          </WhatsAppLink>
-          <ul className={styles.highlights}>
+        <div className={styles.card} data-tone="dark">
+          {/* Decorative backdrop: the headline carries the meaning. */}
+          <Image
+            src={siteConfig.assets.photos.hero}
+            alt=""
+            fill
+            preload
+            fetchPriority="high"
+            sizes="(min-width: 76em) 76rem, 100vw"
+            className={styles.media}
+          />
+          <div className={styles.content}>
+            <Eyebrow className={styles.eyebrow}>{hero.eyebrow}</Eyebrow>
+            <h1 id="hero-title" className={styles.title}>
+              {hero.title}
+            </h1>
+            <p className={styles.subtitle}>{hero.subtitle}</p>
+            <WhatsAppLink location="hero" size="lg" block>
+              {cta.primary}
+            </WhatsAppLink>
+          </div>
+          <ul className={styles.chips} data-tone="light">
             {hero.highlights.map((item) => (
-              <li key={item}>
-                <CheckIcon className={styles.check} />
+              <li key={item} className={styles.chip}>
                 {item}
+              </li>
+            ))}
+          </ul>
+          <ul className={styles.previews} data-tone="light">
+            {previews.map((project) => (
+              <li key={project.title}>
+                <a href={`#${projectsSection.id}`} className={styles.preview}>
+                  <span className={styles.thumb}>
+                    {/* Lazy: never downloaded while hidden below lg. */}
+                    <Image src={project.image.src} alt="" fill sizes="72px" className={styles.thumbImage} />
+                  </span>
+                  <span className={styles.previewTitle}>{project.title}</span>
+                  <span className={styles.previewTag}>{project.tag}</span>
+                </a>
               </li>
             ))}
           </ul>

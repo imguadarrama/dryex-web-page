@@ -1,5 +1,5 @@
 import { siteConfig } from "@/config/site";
-import { cta, footer } from "@/content/home";
+import { cta, footer } from "@/content/common";
 import { Container } from "@/components/ui/Container";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
 import styles from "./Footer.module.css";
@@ -8,7 +8,7 @@ export function Footer() {
   const { address, contact, areaServed, name, description } = siteConfig;
 
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} data-tone="dark">
       <Container>
         <div className={styles.grid}>
           <div>

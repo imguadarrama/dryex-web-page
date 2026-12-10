@@ -37,7 +37,7 @@ Response headers are configured in `public/_headers`.
 Every WhatsApp click (including middle-click) pushes this to the `dataLayer`:
 
 ```js
-{ event: "whatsapp_click", cta_location: "hero" | "header" | "final_cta" | "footer" | "floating" | "not_found" }
+{ event: "whatsapp_click", cta_location: "hero" | "header" | "projects" | "final_cta" | "footer" | "floating" | "not_found" }
 ```
 
 In GTM:
@@ -50,5 +50,5 @@ In GTM:
 ## TODO
 
 - Real data in `src/config/site.ts` (city, service area, email) and the WhatsApp number.
-- Final copy in `src/content/home.ts`.
+- Final copy in `src/content/home.ts` (home sections) and `src/content/common.ts` (header, footer, CTAs, 404).
 - Replace `public/og-image.png`, `public/icon.svg` and `public/apple-touch-icon.png`.
