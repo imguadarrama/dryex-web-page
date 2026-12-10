@@ -80,7 +80,7 @@
   --section-py: clamp(3rem, 2rem + 4vw, 6rem);
 
   /* Layout */
-  --container-max: 76rem;
+  --container-max: 96rem;
   --gutter: 1rem;
   --header-height: 4rem;
   --radius: 1rem;
@@ -95,6 +95,12 @@
 @media (min-width: 48em) {
   :root {
     --gutter: 2rem;
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --gutter: clamp(2rem, 3vw, 3rem);
   }
 }
 
