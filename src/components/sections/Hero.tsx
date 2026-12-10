@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
-import { cta, hero } from "@/content/home";
+import { cta } from "@/content/common";
+import { hero } from "@/content/home";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { CheckIcon } from "@/components/icons/CheckIcon";

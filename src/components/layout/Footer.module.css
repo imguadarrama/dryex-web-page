@@ -1,6 +1,6 @@
 .footer {
   /* Extra bottom space so the floating button never covers content. */
-  padding-block: var(--space-12) calc(var(--space-12) + 3.5rem);
+  padding-block: var(--space-12) calc(var(--space-12) + var(--floating-button-size));
   background: var(--color-dark-bg);
 }
 
@@ -16,7 +16,7 @@
 }
 
 .muted {
-  opacity: 0.85;
+  color: var(--color-text-muted);
 }
 
 .contact {
@@ -34,9 +34,9 @@
 .copy {
   margin-top: var(--space-8);
   padding-top: var(--space-6);
-  border-top: 1px solid rgb(255 255 255 / 0.2);
+  border-top: 1px solid var(--color-border);
   font-size: var(--text-sm);
-  opacity: 0.85;
+  color: var(--color-text-muted);
 }
 
 @media (min-width: 48em) {

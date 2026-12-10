@@ -10,6 +10,10 @@ export interface SectionHeading {
 export interface TitledItem {
   title: string;
   description: string;
+}
+
+/** Card with an optional icon (services, benefits). */
+export interface Feature extends TitledItem {
   icon?: FeatureIconName;
 }
 

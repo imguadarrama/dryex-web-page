@@ -1,9 +1,12 @@
-import type { TitledItem } from "@/content/types";
+import type { Feature } from "@/content/types";
+import { cx } from "@/lib/cx";
 import { FeatureIcon } from "@/components/icons/FeatureIcon";
+import { Grid } from "./Grid";
+import { ItemText } from "./ItemText";
 import styles from "./CardGrid.module.css";
 
 interface CardGridProps {
-  items: TitledItem[];
+  items: Feature[];
   /** Columns from lg up. */
   columns?: 3 | 4;
   /** Highlights the first card on a dark surface. */
@@ -12,13 +15,13 @@ interface CardGridProps {
 
 export function CardGrid({ items, columns = 3, featured = false }: CardGridProps) {
   return (
-    <ul className={`${styles.grid} ${columns === 4 ? styles.cols4 : ""}`}>
+    <Grid columns={columns}>
       {items.map((item, index) => {
         const isFeatured = featured && index === 0;
         return (
           <li
             key={item.title}
-            className={isFeatured ? `${styles.card} ${styles.featured}` : styles.card}
+            className={cx(styles.card, isFeatured && styles.featured)}
             data-tone={isFeatured ? "dark" : undefined}
           >
             {item.icon && (
@@ -26,11 +29,10 @@ export function CardGrid({ items, columns = 3, featured = false }: CardGridProps
                 <FeatureIcon name={item.icon} />
               </span>
             )}
-            <h3 className={styles.title}>{item.title}</h3>
-            <p className={styles.description}>{item.description}</p>
+            <ItemText title={item.title} description={item.description} />
           </li>
         );
       })}
-    </ul>
+    </Grid>
   );
 }

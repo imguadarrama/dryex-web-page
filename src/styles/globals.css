@@ -52,6 +52,7 @@
   --radius-lg: 1.25rem;
   --radius-full: 999px;
   --tap-target: 3rem; /* 48px minimum touch target */
+  --floating-button-size: 3.5rem;
   --shadow: 0 4px 16px rgb(0 0 0 / 0.08);
 }
 
@@ -66,6 +67,7 @@
 [data-tone="dark"] {
   --color-text: var(--color-text-on-dark);
   --color-text-muted: var(--color-text-muted-on-dark);
+  --color-surface: rgb(255 255 255 / 0.08);
   --color-accent: var(--color-text-muted-on-dark);
   --color-border: rgb(255 255 255 / 0.14);
   --color-focus: var(--color-text-on-dark);

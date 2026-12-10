@@ -1,4 +1,5 @@
-import { cta, finalCtaSection } from "@/content/home";
+import { cta } from "@/content/common";
+import { finalCtaSection } from "@/content/home";
 import { Section } from "@/components/ui/Section";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
 import styles from "./FinalCta.module.css";

@@ -10,7 +10,9 @@ export const siteConfig = {
   title: "Dryex | Instalación de tablaroca y drywall",
   description:
     "Instalación de muros, plafones y remodelaciones con tablaroca (drywall). Trabajo limpio, rápido y garantizado. Pide tu cotización gratis por WhatsApp.",
+  // Mirror --color-primary and --color-bg in globals.css (CSS and TS can't share values).
   themeColor: "#294f79",
+  backgroundColor: "#ffffff",
   // Static files in /public (replace with real assets when available).
   assets: {
     icon: "/icon.svg",

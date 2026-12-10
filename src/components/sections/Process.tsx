@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { processSection, processSteps } from "@/content/home";
+import { ItemText } from "@/components/ui/ItemText";
 import { Section } from "@/components/ui/Section";
 import styles from "./Process.module.css";
 
@@ -21,8 +22,7 @@ export function Process() {
         <ol className={styles.steps}>
           {processSteps.map((step) => (
             <li key={step.title} className={styles.step}>
-              <h3 className={styles.title}>{step.title}</h3>
-              <p className={styles.description}>{step.description}</p>
+              <ItemText title={step.title} description={step.description} />
             </li>
           ))}
         </ol>

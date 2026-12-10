@@ -1,0 +1,8 @@
+.title {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.description {
+  color: var(--color-text-muted);
+}

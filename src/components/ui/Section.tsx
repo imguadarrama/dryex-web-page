@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { SectionHeading } from "@/content/types";
+import { cx } from "@/lib/cx";
 import { Container } from "./Container";
 import { Eyebrow } from "./Eyebrow";
 import styles from "./Section.module.css";
@@ -34,7 +35,7 @@ export function Section({ heading, tone = "default", align = "start", panel = fa
       id={heading.id}
       aria-labelledby={titleId}
       data-tone={tone === "dark" ? "dark" : undefined}
-      className={[styles.section, styles[tone], align === "center" && styles.center].filter(Boolean).join(" ")}
+      className={cx(styles.section, styles[tone], align === "center" && styles.center)}
     >
       <Container>
         {panel ? (

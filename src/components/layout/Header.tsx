@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
-import { cta, header, navigation } from "@/content/home";
+import { cta, header } from "@/content/common";
+import { navigation } from "@/content/home";
 import { Container } from "@/components/ui/Container";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
 import styles from "./Header.module.css";

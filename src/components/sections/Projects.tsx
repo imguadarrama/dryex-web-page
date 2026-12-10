@@ -1,5 +1,8 @@
 import Image from "next/image";
-import { cta, projects, projectsSection } from "@/content/home";
+import { cta } from "@/content/common";
+import { projects, projectsSection } from "@/content/home";
+import { Grid } from "@/components/ui/Grid";
+import { ItemText } from "@/components/ui/ItemText";
 import { Section } from "@/components/ui/Section";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
 import styles from "./Projects.module.css";
@@ -7,7 +10,7 @@ import styles from "./Projects.module.css";
 export function Projects() {
   return (
     <Section heading={projectsSection} tone="dark">
-      <ul className={styles.grid}>
+      <Grid columns={4}>
         {projects.map((project) => (
           <li key={project.title} className={styles.card}>
             <div className={styles.media}>
@@ -21,12 +24,11 @@ export function Projects() {
               <span className={styles.tag}>{project.tag}</span>
             </div>
             <div className={styles.body}>
-              <h3 className={styles.title}>{project.title}</h3>
-              <p className={styles.description}>{project.description}</p>
+              <ItemText title={project.title} description={project.description} />
             </div>
           </li>
         ))}
-      </ul>
+      </Grid>
       <div className={styles.action}>
         <WhatsAppLink location="projects" size="lg" block>
           {cta.primary}

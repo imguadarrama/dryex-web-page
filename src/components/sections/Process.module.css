@@ -33,15 +33,6 @@
   color: var(--color-accent);
 }
 
-.title {
-  margin-bottom: var(--space-1);
-  font-size: var(--text-lg);
-}
-
-.description {
-  color: var(--color-text-muted);
-}
-
 @media (min-width: 64em) {
   .layout {
     display: grid;

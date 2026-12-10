@@ -1,4 +1,4 @@
-import { cta } from "@/content/home";
+import { cta } from "@/content/common";
 import { WhatsAppLink } from "./WhatsAppLink";
 import styles from "./WhatsAppFloatingButton.module.css";
 

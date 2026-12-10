@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { whatsappMessage } from "@/content/home";
+import { whatsappMessage } from "@/content/common";
 import type { CtaLocation } from "@/lib/analytics";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
@@ -10,7 +10,6 @@ interface WhatsAppLinkProps extends ButtonStyleProps {
   /** Where the CTA lives on the page; reported to analytics. */
   location: CtaLocation;
   children: ReactNode;
-  message?: string;
   /** Overrides the button styles entirely (e.g. floating button). */
   className?: string;
   ariaLabel?: string;
@@ -20,14 +19,13 @@ interface WhatsAppLinkProps extends ButtonStyleProps {
 export function WhatsAppLink({
   location,
   children,
-  message = whatsappMessage,
   className,
   ariaLabel,
   ...styleProps
 }: WhatsAppLinkProps) {
   return (
     <TrackedLink
-      href={buildWhatsAppUrl(message)}
+      href={buildWhatsAppUrl(whatsappMessage)}
       target="_blank"
       rel="noopener noreferrer"
       className={className ?? buttonClassName(styleProps)}
