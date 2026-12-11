@@ -1,11 +1,5 @@
 import { siteConfig } from "@/config/site";
-import type {
-  FaqItem,
-  Feature,
-  Project,
-  SectionHeading,
-  TitledItem,
-} from "./types";
+import type { FaqItem, Feature, Project, SectionHeading, TitledItem } from "./types";
 
 // Home page copy (es-MX). Draft: replace with the final texts.
 const city = siteConfig.address.locality;
@@ -14,7 +8,7 @@ const photos = siteConfig.assets.photos;
 export const hero = {
   id: "inicio",
   eyebrow: `Especialistas en tablaroca en ${city}`,
-  title: `Creamos espacios en los que disfrutas habitar`,
+  title: "Creamos espacios en los que disfrutas habitar",
   subtitle:
     "Instalamos muros, cielos falsos, plafones y remodelaciones con acabados profesionales. Trabajo limpio, a tiempo y con garantía.",
   highlights: [
@@ -28,30 +22,25 @@ export const servicesSection: SectionHeading = {
   id: "servicios",
   eyebrow: "Servicios",
   title: "Soluciones en tablaroca para tu casa o negocio",
-  intro:
-    "Nos encargamos de todo: material, instalación y acabado listo para pintar.",
+  intro: "Nos encargamos de todo: material, instalación y acabado listo para pintar.",
 };
 
 export const services: Feature[] = [
   {
     title: "Muros divisorios",
-    description:
-      "Crea recámaras, oficinas o cuartos de servicio sin obra negra ni escombro.",
+    description: "Crea recámaras, oficinas o cuartos de servicio sin obra negra ni escombro.",
   },
   {
     title: "Plafones",
-    description:
-      "Plafón corrido o reticular para ocultar instalaciones e integrar iluminación.",
+    description: "Plafón corrido o reticular para ocultar instalaciones e integrar iluminación.",
   },
   {
     title: "Remodelaciones",
-    description:
-      "Libreros, nichos, cabeceras y detalles decorativos a la medida.",
+    description: "Libreros, nichos, cabeceras y detalles decorativos a la medida.",
   },
   {
     title: "Muros exteriores",
-    description:
-      "Tablacemento resistente a la humedad para fachadas, baños y áreas exteriores.",
+    description: "Tablacemento resistente a la humedad para fachadas, baños y áreas exteriores.",
   },
   {
     title: "Aislamiento acústico y térmico",
@@ -59,8 +48,7 @@ export const services: Feature[] = [
   },
   {
     title: "Reparaciones",
-    description:
-      "Resanes, grietas, humedad y daños en muros o plafones existentes.",
+    description: "Resanes, grietas, humedad y daños en muros o plafones existentes.",
   },
 ];
 
@@ -76,40 +64,26 @@ export const projects: Project[] = [
   {
     tag: "Muro divisorio",
     title: "Home office en la sala",
-    description:
-      "Muro con puerta para separar un espacio de trabajo, con acabado listo para pintar.",
-    image: {
-      src: photos.projects.partition,
-      alt: "Muro divisorio de tablaroca terminado en una sala",
-    },
+    description: "Muro con puerta para separar un espacio de trabajo, con acabado listo para pintar.",
+    image: { src: photos.projects.partition, alt: "Muro divisorio de tablaroca terminado en una sala" },
   },
   {
     tag: "Plafón",
     title: "Plafón con luz indirecta",
     description: "Plafón corrido con cajillo perimetral para iluminación LED.",
-    image: {
-      src: photos.projects.ceiling,
-      alt: "Plafón de tablaroca con iluminación indirecta",
-    },
+    image: { src: photos.projects.ceiling, alt: "Plafón de tablaroca con iluminación indirecta" },
   },
   {
     tag: "Remodelación",
     title: "Librero a la medida",
-    description:
-      "Repisas y nichos de tablaroca integrados al muro de la recámara.",
-    image: {
-      src: photos.projects.shelving,
-      alt: "Librero con nichos de tablaroca en una recámara",
-    },
+    description: "Repisas y nichos de tablaroca integrados al muro de la recámara.",
+    image: { src: photos.projects.shelving, alt: "Librero con nichos de tablaroca en una recámara" },
   },
   {
     tag: "Exterior",
     title: "Muro de terraza",
     description: "Tablacemento resistente a la humedad para un área exterior.",
-    image: {
-      src: photos.projects.exterior,
-      alt: "Muro exterior de tablacemento en una terraza",
-    },
+    image: { src: photos.projects.exterior, alt: "Muro exterior de tablacemento en una terraza" },
   },
 ];
 
@@ -122,13 +96,11 @@ export const processSection: SectionHeading = {
 export const processSteps: TitledItem[] = [
   {
     title: "Escríbenos por WhatsApp",
-    description:
-      "Cuéntanos qué necesitas y envíanos fotos o medidas aproximadas.",
+    description: "Cuéntanos qué necesitas y envíanos fotos o medidas aproximadas.",
   },
   {
     title: "Visita y cotización",
-    description:
-      "Revisamos el espacio y te enviamos una cotización clara y sin compromiso.",
+    description: "Revisamos el espacio y te enviamos una cotización clara y sin compromiso.",
   },
   {
     title: "Instalación",
@@ -136,8 +108,7 @@ export const processSteps: TitledItem[] = [
   },
   {
     title: "Entrega",
-    description:
-      "Revisamos juntos el resultado y te dejamos todo listo para pintar.",
+    description: "Revisamos juntos el resultado y te dejamos todo listo para pintar.",
   },
 ];
 
@@ -148,26 +119,10 @@ export const whyUsSection: SectionHeading = {
 };
 
 export const benefits: Feature[] = [
-  {
-    icon: "price",
-    title: "Precio justo",
-    description: "Cotizaciones claras, sin costos ocultos.",
-  },
-  {
-    icon: "clock",
-    title: "Puntualidad",
-    description: "Respetamos los tiempos de entrega acordados.",
-  },
-  {
-    icon: "clean",
-    title: "Limpieza",
-    description: "Protegemos tu espacio y retiramos los residuos.",
-  },
-  {
-    icon: "shield",
-    title: "Garantía",
-    description: "Respaldamos nuestro trabajo por escrito.",
-  },
+  { icon: "price", title: "Precio justo", description: "Cotizaciones claras, sin costos ocultos." },
+  { icon: "clock", title: "Puntualidad", description: "Respetamos los tiempos de entrega acordados." },
+  { icon: "clean", title: "Limpieza", description: "Protegemos tu espacio y retiramos los residuos." },
+  { icon: "shield", title: "Garantía", description: "Respaldamos nuestro trabajo por escrito." },
 ];
 
 export const faqSection: SectionHeading = {
@@ -179,8 +134,7 @@ export const faqSection: SectionHeading = {
 export const faqs: FaqItem[] = [
   {
     question: "¿La cotización tiene algún costo?",
-    answer:
-      "No. La cotización es gratuita y sin compromiso. Escríbenos por WhatsApp para agendarla.",
+    answer: "No. La cotización es gratuita y sin compromiso. Escríbenos por WhatsApp para agendarla.",
   },
   {
     question: "¿Cuánto tiempo tarda la instalación?",
@@ -189,8 +143,7 @@ export const faqs: FaqItem[] = [
   },
   {
     question: "¿Ustedes ponen el material?",
-    answer:
-      "Sí. Podemos incluir el material en la cotización o trabajar con el que ya tengas.",
+    answer: "Sí. Podemos incluir el material en la cotización o trabajar con el que ya tengas.",
   },
   {
     question: "¿En qué zonas trabajan?",

@@ -60,8 +60,7 @@
   font-size: var(--text-lg);
 }
 
-/* Light tags over the photo (data-tone="light"). Square-ish corners so they
-   don't read as the pill-shaped CTAs. */
+/* Light tags over the photo (data-tone="light"). */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -89,7 +88,7 @@
 
 /* Showcase cycle: the CTA brown passes from chip to chip, each taking a third
    of the loop. Retune the percentages and durations if the number of
-   highlights changes (3 today). Only colors and scale animate: no reflow. */
+   highlights changes (3 today). */
 @keyframes showcase {
   0%,
   33.4%,
@@ -215,7 +214,6 @@
 }
 
 @media (hover: hover) {
-  /* Hold the showcase while the visitor reads a chip. */
   .chips:hover .chip {
     animation-play-state: paused;
   }

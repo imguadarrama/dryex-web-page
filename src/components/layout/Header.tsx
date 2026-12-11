@@ -10,8 +10,8 @@ export function Header() {
     <header className={styles.header}>
       <Container>
         <div className={styles.inner}>
-          {/* Plain <a>: a full load of "/" always lands at the top (<Link> skips repeat same-URL clicks). */}
-          <a href={header.homeHref} className={styles.logo} aria-label={header.homeLinkLabel}>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <Link> ignores repeat clicks on the current URL, so it wouldn't scroll to top. */}
+          <a href="/"className={styles.logo} aria-label={header.homeLinkLabel}>
             {siteConfig.name}
           </a>
           <nav aria-label={header.navLabel} className={styles.nav}>

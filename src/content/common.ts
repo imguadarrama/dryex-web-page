@@ -6,7 +6,6 @@ export const whatsappMessage =
   "Hola Dryex, me gustaría solicitar una cotización para un trabajo de tablaroca.";
 
 export const header = {
-  homeHref: "/",
   homeLinkLabel: `${siteConfig.name} - Inicio`,
   navLabel: "Principal",
 } as const;
@@ -20,7 +19,7 @@ export const cta = {
   primary: "Cotiza gratis con nosotros",
   short: "Cotizar",
   // Must contain `short` (the visible label from md up) for voice control.
-  floatingLabel: "Cotiza tu trabajo",
+  floatingLabel: "Cotizar tu trabajo",
 } as const;
 
 export const notFound = {
