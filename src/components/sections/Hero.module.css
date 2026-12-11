@@ -60,20 +60,60 @@
   font-size: var(--text-lg);
 }
 
-/* Light pills over the photo (data-tone="light"). */
+/* Light tags over the photo (data-tone="light"). Square-ish corners so they
+   don't read as the pill-shaped CTAs. */
 .chips {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
 }
 
 .chip {
+  --chip-bg: color-mix(in srgb, var(--color-bg) 88%, transparent);
   padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  border-radius: var(--radius-sm);
+  background: var(--chip-bg);
   backdrop-filter: blur(8px);
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
+  transform-origin: center;
+}
+
+/* Static highlight in CTA brown. Only visible with reduced motion: otherwise
+   the showcase animation below overrides it. */
+.chipFeatured {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+/* Showcase cycle: the CTA brown passes from chip to chip, each taking a third
+   of the loop. Retune the percentages and durations if the number of
+   highlights changes (3 today). Only colors and scale animate: no reflow. */
+@keyframes showcase {
+  0%,
+  33.4%,
+  100% {
+    background-color: var(--chip-bg);
+    color: var(--color-text);
+    transform: scale(1);
+  }
+
+  6%,
+  27% {
+    background-color: var(--color-primary);
+    color: var(--color-primary-contrast);
+    transform: scale(1.06);
+  }
+}
+
+/* Guarded: globals.css shortens every animation under reduced motion, which
+   would make this infinite loop flash. */
+@media (prefers-reduced-motion: no-preference) {
+  .chip {
+    animation: showcase 9s ease-in-out infinite both;
+    animation-delay: calc(var(--i, 0) * 3s);
+  }
 }
 
 .previews {
@@ -175,6 +215,11 @@
 }
 
 @media (hover: hover) {
+  /* Hold the showcase while the visitor reads a chip. */
+  .chips:hover .chip {
+    animation-play-state: paused;
+  }
+
   .preview:hover {
     background: var(--color-surface);
   }

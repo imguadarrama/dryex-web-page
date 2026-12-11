@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { cta, header } from "@/content/common";
 import { navigation } from "@/content/home";
@@ -11,9 +10,10 @@ export function Header() {
     <header className={styles.header}>
       <Container>
         <div className={styles.inner}>
-          <Link href="/" className={styles.logo} aria-label={header.homeLinkLabel}>
+          {/* Plain <a>: a full load of "/" always lands at the top (<Link> skips repeat same-URL clicks). */}
+          <a href={header.homeHref} className={styles.logo} aria-label={header.homeLinkLabel}>
             {siteConfig.name}
-          </Link>
+          </a>
           <nav aria-label={header.navLabel} className={styles.nav}>
             <ul className={styles.navList}>
               {navigation.map((item) => (
