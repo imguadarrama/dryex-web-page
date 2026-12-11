@@ -60,7 +60,7 @@
   font-size: var(--text-lg);
 }
 
-/* Light tags over the photo (data-tone="light"). */
+/* Outlined tags over the photo, like the eyebrow. */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -69,39 +69,42 @@
 }
 
 .chip {
-  --chip-bg: color-mix(in srgb, var(--color-bg) 88%, transparent);
   padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  background: var(--chip-bg);
-  backdrop-filter: blur(8px);
+  background: transparent;
+  color: var(--color-text);
   font-size: var(--text-sm);
   font-weight: 600;
   transform-origin: center;
 }
 
-/* Static highlight in CTA brown. Only visible with reduced motion: otherwise
+/* Static off-white highlight. Only visible with reduced motion: otherwise
    the showcase animation below overrides it. */
 .chipFeatured {
-  background: var(--color-primary);
-  color: var(--color-primary-contrast);
+  border-color: var(--color-bg);
+  background: var(--color-bg);
+  color: var(--color-text-on-light);
 }
 
-/* Showcase cycle: the CTA brown passes from chip to chip, each taking a third
-   of the loop. Retune the percentages and durations if the number of
+/* Showcase cycle: the off-white fill passes from chip to chip, each taking a
+   third of the loop. Retune the percentages and durations if the number of
    highlights changes (3 today). */
 @keyframes showcase {
   0%,
   33.4%,
   100% {
-    background-color: var(--chip-bg);
+    border-color: var(--color-border);
+    background-color: transparent;
     color: var(--color-text);
     transform: scale(1);
   }
 
   6%,
   27% {
-    background-color: var(--color-primary);
-    color: var(--color-primary-contrast);
+    border-color: var(--color-bg);
+    background-color: var(--color-bg);
+    color: var(--color-text-on-light);
     transform: scale(1.06);
   }
 }

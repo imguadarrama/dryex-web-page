@@ -37,7 +37,7 @@ export function Hero() {
               {cta.primary}
             </WhatsAppLink>
           </div>
-          <ul className={styles.chips} data-tone="light">
+          <ul className={styles.chips}>
             {hero.highlights.map((item, index) => (
               <li
                 key={item.label}
