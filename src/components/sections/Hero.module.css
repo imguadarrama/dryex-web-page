@@ -60,20 +60,62 @@
   font-size: var(--text-lg);
 }
 
-/* Light pills over the photo (data-tone="light"). */
+/* Outlined tags over the photo, like the eyebrow. */
 .chips {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
 }
 
 .chip {
   padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
-  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
+  transform-origin: center;
+}
+
+/* Static off-white highlight. Only visible with reduced motion: otherwise
+   the showcase animation below overrides it. */
+.chipFeatured {
+  border-color: var(--color-bg);
+  background: var(--color-bg);
+  color: var(--color-text-on-light);
+}
+
+/* Showcase cycle: the off-white fill passes from chip to chip, each taking a
+   third of the loop. Retune the percentages and durations if the number of
+   highlights changes (3 today). */
+@keyframes showcase {
+  0%,
+  33.4%,
+  100% {
+    border-color: var(--color-border);
+    background-color: transparent;
+    color: var(--color-text);
+    transform: scale(1);
+  }
+
+  6%,
+  27% {
+    border-color: var(--color-bg);
+    background-color: var(--color-bg);
+    color: var(--color-text-on-light);
+    transform: scale(1.06);
+  }
+}
+
+/* Guarded: globals.css shortens every animation under reduced motion, which
+   would make this infinite loop flash. */
+@media (prefers-reduced-motion: no-preference) {
+  .chip {
+    animation: showcase 9s ease-in-out infinite both;
+    animation-delay: calc(var(--i, 0) * 3s);
+  }
 }
 
 .previews {
@@ -175,6 +217,10 @@
 }
 
 @media (hover: hover) {
+  .chips:hover .chip {
+    animation-play-state: paused;
+  }
+
   .preview:hover {
     background: var(--color-surface);
   }

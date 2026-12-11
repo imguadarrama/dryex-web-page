@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { cta, header } from "@/content/common";
 import { navigation } from "@/content/home";
@@ -11,9 +10,10 @@ export function Header() {
     <header className={styles.header}>
       <Container>
         <div className={styles.inner}>
-          <Link href="/" className={styles.logo} aria-label={header.homeLinkLabel}>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <Link> ignores repeat clicks on the current URL, so it wouldn't scroll to top. */}
+          <a href="/"className={styles.logo} aria-label={header.homeLinkLabel}>
             {siteConfig.name}
-          </Link>
+          </a>
           <nav aria-label={header.navLabel} className={styles.nav}>
             <ul className={styles.navList}>
               {navigation.map((item) => (

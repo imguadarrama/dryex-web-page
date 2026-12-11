@@ -6,11 +6,16 @@ const city = siteConfig.address.locality;
 const photos = siteConfig.assets.photos;
 
 export const hero = {
+  id: "inicio",
   eyebrow: `Especialistas en tablaroca en ${city}`,
-  title: `Instalación de tablaroca y drywall en ${city}`,
+  title: "Creamos espacios en los que disfrutas habitar",
   subtitle:
-    "Muros, plafones y remodelaciones con acabados profesionales. Trabajo limpio, a tiempo y con garantía.",
-  highlights: ["Cotización sin costo", "Respuesta el mismo día", "Trabajo garantizado"],
+    "Instalamos muros, cielos falsos, plafones y remodelaciones con acabados profesionales. Trabajo limpio, a tiempo y con garantía.",
+  highlights: [
+    { label: "+30 años de experiencia", featured: true },
+    { label: "Cotización sin costo" },
+    { label: "Respuesta el mismo día" },
+  ],
 } as const;
 
 export const servicesSection: SectionHeading = {
@@ -158,6 +163,7 @@ export const finalCtaSection: SectionHeading = {
 
 // Hrefs come from the section ids so renaming a section can't break the nav.
 export const navigation = [
+  { label: "Inicio", href: `/#${hero.id}` },
   { label: "Servicios", href: `/#${servicesSection.id}` },
   { label: "Proyectos", href: `/#${projectsSection.id}` },
   { label: "Proceso", href: `/#${processSection.id}` },

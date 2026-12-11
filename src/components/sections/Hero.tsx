@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { cta } from "@/content/common";
@@ -5,6 +6,7 @@ import { hero, projects, projectsSection } from "@/content/home";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
+import { cx } from "@/lib/cx";
 import styles from "./Hero.module.css";
 
 // Preview cards over the photo (lg only) that jump to the projects gallery.
@@ -12,7 +14,7 @@ const previews = projects.slice(0, 2);
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className={styles.hero}>
+    <section id={hero.id} aria-labelledby="hero-title" className={styles.hero}>
       <Container>
         <div className={styles.card} data-tone="dark">
           {/* Decorative backdrop: the headline carries the meaning. */}
@@ -35,10 +37,14 @@ export function Hero() {
               {cta.primary}
             </WhatsAppLink>
           </div>
-          <ul className={styles.chips} data-tone="light">
-            {hero.highlights.map((item) => (
-              <li key={item} className={styles.chip}>
-                {item}
+          <ul className={styles.chips}>
+            {hero.highlights.map((item, index) => (
+              <li
+                key={item.label}
+                className={cx(styles.chip, "featured" in item && styles.chipFeatured)}
+                style={{ "--i": index } as CSSProperties}
+              >
+                {item.label}
               </li>
             ))}
           </ul>

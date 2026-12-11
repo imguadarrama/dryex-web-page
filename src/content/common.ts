@@ -16,10 +16,10 @@ export const footer = {
 } as const;
 
 export const cta = {
-  primary: "Cotiza gratis por WhatsApp",
+  primary: "Cotiza gratis con nosotros",
   short: "Cotizar",
   // Must contain `short` (the visible label from md up) for voice control.
-  floatingLabel: "Cotizar por WhatsApp",
+  floatingLabel: "Cotizar tu trabajo",
 } as const;
 
 export const notFound = {
