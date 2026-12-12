@@ -1,0 +1,57 @@
+.root {
+  color: var(--color-emphasis);
+  white-space: nowrap;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.stage {
+  display: inline-grid;
+}
+
+.sizer,
+.typed {
+  grid-area: 1 / 1;
+}
+
+.sizer::before,
+.typed::before {
+  content: attr(data-text);
+}
+
+.sizer {
+  visibility: hidden;
+}
+
+/* Shrink to the typed text so the caret follows it. */
+.typed {
+  position: relative;
+  justify-self: start;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Guarded: globals.css shortens every animation under reduced motion, which
+   would make the caret flicker. Absolute so it never widens the slot. */
+@media (prefers-reduced-motion: no-preference) {
+  .stage:not([data-done]) .typed::after {
+    content: "";
+    position: absolute;
+    inset-block: 0.1em;
+    inset-inline-start: calc(100% + 0.06em);
+    width: 0.07em;
+    background: currentColor;
+    animation: blink 1s steps(1) infinite;
+  }
+}

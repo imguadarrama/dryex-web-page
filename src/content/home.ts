@@ -16,7 +16,11 @@ export const hero = {
   id: "inicio",
   // The <h1>: keeps the search keywords, shown small in the eyebrow.
   title: `Instalación de tablaroca y drywall en ${city}`,
-  slogan: "Creamos espacios en los que disfrutas habitar",
+  slogan: {
+    lead: "Creamos espacios en los que disfrutas",
+    // Typewriter rotation; the first word is the main one (shown first and last).
+    words: ["habitar", "convivir", "descansar", "estar"],
+  },
   subtitle:
     "Instalamos muros, plafones (cielos falsos) y remodelaciones con acabados profesionales. Trabajo limpio, a tiempo y con garantía.",
   highlights: heroHighlights,

@@ -5,6 +5,7 @@ import { cta } from "@/content/common";
 import { hero, projects, projectsSection } from "@/content/home";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { TypewriterWord } from "@/components/ui/TypewriterWord";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
 import { cx } from "@/lib/cx";
 import styles from "./Hero.module.css";
@@ -31,7 +32,9 @@ export function Hero() {
             <Eyebrow as="h1" id="hero-title" className={styles.eyebrow}>
               {hero.title}
             </Eyebrow>
-            <p className={styles.slogan}>{hero.slogan}</p>
+            <p className={styles.slogan}>
+              {hero.slogan.lead} <TypewriterWord words={hero.slogan.words} />
+            </p>
             <p className={styles.subtitle}>{hero.subtitle}</p>
             <WhatsAppLink location="hero" size="lg" block>
               {cta.primary}
