@@ -17,6 +17,11 @@ export interface Feature extends TitledItem {
   icon?: FeatureIconName;
 }
 
+export interface Highlight {
+  label: string;
+  featured?: boolean;
+}
+
 export interface ImageContent {
   src: string;
   alt: string;

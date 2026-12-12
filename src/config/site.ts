@@ -20,8 +20,8 @@ export const siteConfig = {
     ogImage: "/og-image.png",
     // TODO: placeholders. Replace with real Dryex photos (WebP/AVIF, same aspect ratio).
     photos: {
-      hero: "/images/placeholders/hero.svg", // 16:9
-      process: "/images/placeholders/process.svg", // 4:5
+      hero: "/images/hero.webp", // 16:9
+      process: "/images/process.webp", // 4:5
       projects: {
         partition: "/images/placeholders/project-partition.svg", // 3:4 portrait (cropped to 4:5 on phones)
         ceiling: "/images/placeholders/project-ceiling.svg",

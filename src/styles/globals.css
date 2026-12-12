@@ -17,12 +17,12 @@
 }
 
 /* Semantic color tokens for light surfaces (the default). [data-tone="light"]
-   restores them inside a dark area (e.g. light chips over the hero photo).
+   restores them inside a dark area (e.g. preview cards over the hero photo).
    Contrast (WCAG): text 15.9:1 on bg / 13.9:1 on surface; muted 7.7:1 / 6.8:1;
    accent 7.5:1 / 6.6:1; white on primary 6.2:1, on primary-hover 7.3:1. */
 :root,
 [data-tone="light"] {
-  --color-bg: color-mix(in srgb, var(--sand) 50%, var(--white)); /* #f3f1ef */
+  --color-bg: var(--color-light-bg);
   --color-surface: var(--sand); /* cards, FAQ items, chips */
   --color-surface-cool: var(--mist); /* icon chips */
   --color-highlight: color-mix(
@@ -51,9 +51,11 @@
   --color-primary: var(--brown); /* every CTA (all are WhatsApp links) */
   --color-primary-hover: color-mix(in srgb, var(--brown) 80%, var(--charcoal));
   --color-primary-contrast: var(--white);
+  --color-light-bg: color-mix(in srgb, var(--sand) 50%, var(--white)); /* #f3f1ef: page bg, highlights on dark */
   --color-dark-bg: var(--charcoal); /* dark panels, footer, featured card */
   --color-dark-surface: color-mix(in srgb, var(--charcoal) 85%, var(--stone));
   --color-text-on-dark: var(--sand); /* 10.7:1 on dark-bg */
+  --color-text-on-light: var(--ink); /* 15.9:1 on light-bg */
   --color-text-muted-on-dark: var(
     --mist
   ); /* 8.5:1 on dark-bg, 7.2:1 on dark-surface */
@@ -83,6 +85,7 @@
   --container-max: 96rem;
   --gutter: 1rem;
   --header-height: 4rem;
+  --radius-sm: 0.5rem; /* tags (hero highlights) */
   --radius: 1rem;
   --radius-lg: 1.5rem;
   --radius-xl: 2rem; /* hero, dark panels */

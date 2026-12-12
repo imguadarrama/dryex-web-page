@@ -1,16 +1,25 @@
 import { siteConfig } from "@/config/site";
-import type { FaqItem, Feature, Project, SectionHeading, TitledItem } from "./types";
+import type { FaqItem, Feature, Highlight, Project, SectionHeading, TitledItem } from "./types";
 
 // Home page copy (es-MX). Draft: replace with the final texts.
 const city = siteConfig.address.locality;
 const photos = siteConfig.assets.photos;
 
+// The showcase animation in Hero.module.css is timed for 3 highlights: retune it if this changes.
+const heroHighlights: Highlight[] = [
+  { label: "+30 años de experiencia", featured: true },
+  { label: "Cotización sin costo" },
+  { label: "Respuesta el mismo día" },
+];
+
 export const hero = {
-  eyebrow: `Especialistas en tablaroca en ${city}`,
+  id: "inicio",
+  // The <h1>: keeps the search keywords, shown small in the eyebrow.
   title: `Instalación de tablaroca y drywall en ${city}`,
+  slogan: "Creamos espacios en los que disfrutas habitar",
   subtitle:
-    "Muros, plafones y remodelaciones con acabados profesionales. Trabajo limpio, a tiempo y con garantía.",
-  highlights: ["Cotización sin costo", "Respuesta el mismo día", "Trabajo garantizado"],
+    "Instalamos muros, plafones (cielos falsos) y remodelaciones con acabados profesionales. Trabajo limpio, a tiempo y con garantía.",
+  highlights: heroHighlights,
 } as const;
 
 export const servicesSection: SectionHeading = {
@@ -158,6 +167,7 @@ export const finalCtaSection: SectionHeading = {
 
 // Hrefs come from the section ids so renaming a section can't break the nav.
 export const navigation = [
+  { label: "Inicio", href: `/#${hero.id}` },
   { label: "Servicios", href: `/#${servicesSection.id}` },
   { label: "Proyectos", href: `/#${projectsSection.id}` },
   { label: "Proceso", href: `/#${processSection.id}` },
