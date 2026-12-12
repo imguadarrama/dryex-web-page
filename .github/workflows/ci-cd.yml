@@ -58,7 +58,8 @@ jobs:
 
       - name: Keep the dev site out of search engines
         if: github.event_name == 'pull_request' || github.ref_name == 'develop'
-        run: printf '\n/*\n  X-Robots-Tag: noindex\n' >> out/_headers
+        run: |
+          printf '\n/*\n  X-Robots-Tag: noindex\n' >> out/_headers
 
       - name: Pick Wrangler command
         id: cmd
