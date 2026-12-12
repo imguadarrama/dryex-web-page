@@ -17,7 +17,6 @@ export interface Feature extends TitledItem {
   icon?: FeatureIconName;
 }
 
-/** Hero tag; `featured` keeps the static highlight (reduced motion, end of the showcase). */
 export interface Highlight {
   label: string;
   featured?: boolean;

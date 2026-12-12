@@ -50,7 +50,6 @@
   color: var(--color-text);
 }
 
-/* Big slogan styled like a heading; the <h1> is the SEO line in the eyebrow. */
 .slogan {
   font-size: var(--text-3xl);
   font-weight: 500;
@@ -65,7 +64,6 @@
   font-size: var(--text-lg);
 }
 
-/* Outlined tags over the photo. */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -114,7 +112,6 @@
   }
 }
 
-/* Fades the featured chip into its static highlight once the showcase ends. */
 @keyframes settle {
   from {
     border-color: var(--color-border);

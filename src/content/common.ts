@@ -19,7 +19,7 @@ export const cta = {
   primary: "Cotiza gratis por WhatsApp",
   short: "Cotizar",
   // Must contain `short` (the visible label from md up) for voice control.
-  floatingLabel: "Cotizar tu trabajo",
+  floatingLabel: "Cotizar por WhatsApp",
 } as const;
 
 export const notFound = {
