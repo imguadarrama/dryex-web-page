@@ -28,10 +28,10 @@ export function Hero() {
             className={styles.media}
           />
           <div className={styles.content}>
-            <Eyebrow className={styles.eyebrow}>{hero.eyebrow}</Eyebrow>
-            <h1 id="hero-title" className={styles.title}>
+            <Eyebrow as="h1" id="hero-title" className={styles.eyebrow}>
               {hero.title}
-            </h1>
+            </Eyebrow>
+            <p className={styles.slogan}>{hero.slogan}</p>
             <p className={styles.subtitle}>{hero.subtitle}</p>
             <WhatsAppLink location="hero" size="lg" block>
               {cta.primary}
@@ -41,7 +41,7 @@ export function Hero() {
             {hero.highlights.map((item, index) => (
               <li
                 key={item.label}
-                className={cx(styles.chip, "featured" in item && styles.chipFeatured)}
+                className={cx(styles.chip, item.featured && styles.chipFeatured)}
                 style={{ "--i": index } as CSSProperties}
               >
                 {item.label}

@@ -16,7 +16,7 @@ export const footer = {
 } as const;
 
 export const cta = {
-  primary: "Cotiza gratis con nosotros",
+  primary: "Cotiza gratis por WhatsApp",
   short: "Cotizar",
   // Must contain `short` (the visible label from md up) for voice control.
   floatingLabel: "Cotizar tu trabajo",

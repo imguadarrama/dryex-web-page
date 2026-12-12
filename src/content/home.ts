@@ -1,21 +1,25 @@
 import { siteConfig } from "@/config/site";
-import type { FaqItem, Feature, Project, SectionHeading, TitledItem } from "./types";
+import type { FaqItem, Feature, Highlight, Project, SectionHeading, TitledItem } from "./types";
 
 // Home page copy (es-MX). Draft: replace with the final texts.
 const city = siteConfig.address.locality;
 const photos = siteConfig.assets.photos;
 
+// The showcase animation in Hero.module.css is timed for 3 highlights: retune it if this changes.
+const heroHighlights: Highlight[] = [
+  { label: "+30 años de experiencia", featured: true },
+  { label: "Cotización sin costo" },
+  { label: "Respuesta el mismo día" },
+];
+
 export const hero = {
   id: "inicio",
-  eyebrow: `Especialistas en tablaroca en ${city}`,
-  title: "Creamos espacios en los que disfrutas habitar",
+  // The <h1>: keeps the search keywords, shown small in the eyebrow.
+  title: `Instalación de tablaroca y drywall en ${city}`,
+  slogan: "Creamos espacios en los que disfrutas habitar",
   subtitle:
-    "Instalamos muros, cielos falsos, plafones y remodelaciones con acabados profesionales. Trabajo limpio, a tiempo y con garantía.",
-  highlights: [
-    { label: "+30 años de experiencia", featured: true },
-    { label: "Cotización sin costo" },
-    { label: "Respuesta el mismo día" },
-  ],
+    "Instalamos muros, plafones (cielos falsos) y remodelaciones con acabados profesionales. Trabajo limpio, a tiempo y con garantía.",
+  highlights: heroHighlights,
 } as const;
 
 export const servicesSection: SectionHeading = {
