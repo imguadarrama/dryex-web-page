@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { cta } from "@/content/common";
@@ -41,12 +40,8 @@ export function Hero() {
             </WhatsAppLink>
           </div>
           <ul className={styles.chips}>
-            {hero.highlights.map((item, index) => (
-              <li
-                key={item.label}
-                className={cx(styles.chip, item.featured && styles.chipFeatured)}
-                style={{ "--i": index } as CSSProperties}
-              >
+            {hero.highlights.map((item) => (
+              <li key={item.label} className={cx(styles.chip, item.featured && styles.chipFeatured)}>
                 {item.label}
               </li>
             ))}

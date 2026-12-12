@@ -5,7 +5,6 @@ import type { FaqItem, Feature, Highlight, Project, SectionHeading, TitledItem }
 const city = siteConfig.address.locality;
 const photos = siteConfig.assets.photos;
 
-// The showcase animation in Hero.module.css is timed for 3 highlights: retune it if this changes.
 const heroHighlights: Highlight[] = [
   { label: "+30 años de experiencia", featured: true },
   { label: "Cotización sin costo" },
