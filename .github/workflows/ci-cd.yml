@@ -1,0 +1,111 @@
+# Lint + typecheck on every push/PR, then deploy to Cloudflare Workers:
+#   push to main    -> production (Worker "dryex")
+#   push to develop -> dev        (Worker "dryex-dev", noindex)
+#   pull request    -> preview URL on the dev Worker (pr-<number>-dryex-dev...)
+name: CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+
+  deploy:
+    needs: check
+    # Fork PRs get no secrets, so they can't deploy a preview.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    environment:
+      name: ${{ github.event_name == 'push' && github.ref_name == 'main' && 'production' || 'dev' }}
+      url: ${{ steps.url.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_WHATSAPP_NUMBER: ${{ vars.NEXT_PUBLIC_WHATSAPP_NUMBER }}
+          NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}
+
+      - name: Keep the dev site out of search engines
+        if: github.event_name == 'pull_request' || github.ref_name == 'develop'
+        run: printf '\n/*\n  X-Robots-Tag: noindex\n' >> out/_headers
+
+      - name: Pick Wrangler command
+        id: cmd
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            echo "command=versions upload --env dev --preview-alias pr-$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          else
+            echo "command=deploy --env $ENVIRONMENT" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          EVENT: ${{ github.event_name }}
+          ENVIRONMENT: ${{ github.ref_name == 'main' && 'production' || 'dev' }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+
+      - name: Deploy to Cloudflare
+        id: wrangler
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          command: ${{ steps.cmd.outputs.command }}
+
+      # Prefer the stable alias URL (pr-<n>-...) over the per-version one.
+      - name: Resolve URL
+        id: url
+        run: |
+          alias_url=$(printf '%s' "$OUTPUT" | grep -oE 'Version Preview Alias URL: https://[^[:space:]]+' | awk '{print $NF}' || true)
+          echo "url=${alias_url:-$DEPLOYMENT_URL}" >> "$GITHUB_OUTPUT"
+        env:
+          OUTPUT: ${{ steps.wrangler.outputs.command-output }}
+          DEPLOYMENT_URL: ${{ steps.wrangler.outputs.deployment-url }}
+
+      - name: Comment preview URL on the PR
+        if: github.event_name == 'pull_request' && steps.url.outputs.url != ''
+        uses: actions/github-script@v9
+        env:
+          PREVIEW_URL: ${{ steps.url.outputs.url }}
+        with:
+          script: |
+            const marker = "<!-- cloudflare-preview -->";
+            const body = `${marker}\n**Preview:** ${process.env.PREVIEW_URL}\n\nCommit: ${context.payload.pull_request.head.sha}`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find((c) => c.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
