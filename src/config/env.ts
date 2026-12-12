@@ -6,7 +6,7 @@
 
 const isProduction = process.env.NODE_ENV === "production";
 
-const DEV_SITE_URL = "https://dryex.pages.dev";
+const DEV_SITE_URL = "http://localhost:3000";
 const PLACEHOLDER_WHATSAPP = "525500000000";
 
 function fail(message: string): never {
@@ -20,7 +20,7 @@ function warn(message: string): void {
 function readSiteUrl(raw: string | undefined): string {
   const value = raw?.trim();
   if (!value) {
-    if (isProduction) fail("NEXT_PUBLIC_SITE_URL is required (e.g. https://dryex.pages.dev).");
+    if (isProduction) fail("NEXT_PUBLIC_SITE_URL is required (e.g. https://dryex.example.workers.dev).");
     return DEV_SITE_URL;
   }
 

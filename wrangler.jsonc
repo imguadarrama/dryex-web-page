@@ -1,0 +1,20 @@
+// Cloudflare Workers static assets: serves the `out/` folder from `next build`.
+// Deployed by .github/workflows/ci-cd.yml: `main` -> --env production (dryex),
+// `develop` -> --env dev (dryex-dev). The top level is only used by `wrangler dev`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dryex",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  },
+  "env": {
+    "production": {
+      "name": "dryex"
+    },
+    "dev": {
+      "name": "dryex-dev"
+    }
+  }
+}

@@ -23,14 +23,31 @@ Other scripts:
 
 `NEXT_PUBLIC_*` variables are inlined at build time, so rebuild after changing them. Production builds fail if `NEXT_PUBLIC_SITE_URL` or `NEXT_PUBLIC_WHATSAPP_NUMBER` is missing or malformed. They also warn when the WhatsApp number is still the placeholder or the GTM ID is empty.
 
-## Deploy to Cloudflare Pages
+## Deploy (Cloudflare Workers + GitHub Actions)
 
-1. Push the repo to GitHub. In Cloudflare, go to **Workers & Pages → Create → Pages → Connect to Git**.
-2. Framework preset: **None**. Build command: `npm run build`. Output directory: `out`.
-3. Environment variables, set for **both Production and Preview**: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_GTM_ID`.
-4. Once you buy the domain, add it under **Custom domains** and update `NEXT_PUBLIC_SITE_URL`.
+The `out/` folder is served as [Workers static assets](https://developers.cloudflare.com/workers/static-assets/) (`wrangler.jsonc`). GitHub Actions (`.github/workflows/ci-cd.yml`) runs lint and typecheck on every push and PR, then deploys:
 
-Response headers are configured in `public/_headers`.
+| Trigger | Environment | Worker | URL |
+| --- | --- | --- | --- |
+| Push to `main` | `production` | `dryex` | `https://dryex.<subdomain>.workers.dev` |
+| Push to `develop` | `dev` | `dryex-dev` | `https://dryex-dev.<subdomain>.workers.dev` (noindex) |
+| Pull request | `dev` | `dryex-dev` (preview version) | `https://pr-<number>-dryex-dev.<subdomain>.workers.dev`, posted as a PR comment |
+
+Workflow: branch off `develop` → PR into `develop` (preview URL) → merge (dev site) → PR `develop` → `main` → merge (production).
+
+The Cloudflare project is **not** connected to Git; Actions does every deploy. Don't enable Workers Builds or you'll deploy twice.
+
+### One-time setup
+
+1. **Cloudflare**: set up a workers.dev subdomain (Workers & Pages → Settings). Create an API token from the **Edit Cloudflare Workers** template, scoped to this account.
+2. **GitHub → Settings → Environments**: create `production` (deployment branches: `main` only) and `dev` (leave unrestricted; PR previews deploy from `refs/pull/*`). Add these **variables** to each:
+   - `NEXT_PUBLIC_SITE_URL`: that environment's URL from the table above
+   - `NEXT_PUBLIC_WHATSAPP_NUMBER`
+   - `NEXT_PUBLIC_GTM_ID` (can be empty on `dev`)
+3. **GitHub → Settings → Secrets and variables → Actions** (repository level): secret `CLOUDFLARE_API_TOKEN`, variable `CLOUDFLARE_ACCOUNT_ID`.
+4. Once you buy the domain, attach it to the `dryex` Worker (Settings → Domains & Routes) and update `NEXT_PUBLIC_SITE_URL` in the `production` environment.
+
+`npm run preview` builds and serves the Worker locally with `wrangler dev`. Response headers are configured in `public/_headers`.
 
 ## Tracking conversions (Google Tag Manager)
 
