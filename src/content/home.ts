@@ -5,7 +5,6 @@ import type { FaqItem, Feature, Highlight, Project, SectionHeading, TitledItem }
 const city = siteConfig.address.locality;
 const photos = siteConfig.assets.photos;
 
-// The showcase animation in Hero.module.css is timed for 3 highlights: retune it if this changes.
 const heroHighlights: Highlight[] = [
   { label: "+30 años de experiencia", featured: true },
   { label: "Cotización sin costo" },
@@ -16,7 +15,12 @@ export const hero = {
   id: "inicio",
   // The <h1>: keeps the search keywords, shown small in the eyebrow.
   title: `Instalación de tablaroca y drywall en ${city}`,
-  slogan: "Creamos espacios en los que disfrutas habitar",
+  slogan: {
+    lead: "Creamos espacios en los que disfrutas",
+    // Typewriter rotation; the first word is the main one (shown first and last).
+    words: ["habitar", "convivir", "descansar", "estar"],
+    stopLabel: "Detener animación",
+  },
   subtitle:
     "Instalamos muros, plafones (cielos falsos) y remodelaciones con acabados profesionales. Trabajo limpio, a tiempo y con garantía.",
   highlights: heroHighlights,

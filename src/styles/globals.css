@@ -37,6 +37,7 @@
     var(--stone)
   ); /* #4c4b4b */
   --color-accent: var(--navy); /* eyebrows, icons, step numbers, hover links */
+  --color-emphasis: var(--brown); /* emphasized words in large text: 5.5:1 on bg */
   --color-border: color-mix(
     in srgb,
     var(--stone) 30%,
@@ -115,6 +116,9 @@
   --color-text: var(--color-text-on-dark);
   --color-text-muted: var(--color-text-muted-on-dark);
   --color-accent: var(--mist);
+  /* Raw brown is 2.2:1 on dark-bg; lightened to 5.4:1 so it stays ≥ 3.4:1 over
+     the hero photo, where the scrim fades (large text only). */
+  --color-emphasis: color-mix(in srgb, var(--brown) 50%, var(--sand));
   --color-border: color-mix(in srgb, var(--sand) 18%, transparent);
   --color-border-strong: var(--mist);
   --color-focus: var(--sand);

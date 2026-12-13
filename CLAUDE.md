@@ -11,7 +11,7 @@ Next.js (App Router) + TypeScript + CSS Modules. Static export served as Cloudfl
 ## Rules
 - **Static export only** (`output: "export"`): no API routes, Server Actions, `cookies()`, ISR, redirects/headers in config, or `next/image` optimization. Keep `cacheComponents` off. Response headers go in `public/_headers`.
 - **Mobile first**: base CSS targets phones; use `min-width` media queries only (md 48em, lg 64em). Touch targets ≥ 48px.
-- **Server Components by default.** Client code only in small islands (`components/analytics/TrackedLink.tsx`).
+- **Server Components by default.** Client code only in small islands (`components/analytics/TrackedLink.tsx`, `components/ui/TypewriterWord.tsx`).
 - **All UI text is Spanish (es-MX)** and lives in `src/content/`, never hardcoded in components.
 - **Business data** (name, URL, WhatsApp, address, assets) only in `src/config/site.ts`.
 - **Every WhatsApp CTA uses `WhatsAppLink`** (tracks `whatsapp_click` with `cta_location`). New events go in the `AnalyticsEvents` type in `src/lib/analytics.ts`; tags are configured in GTM, not in code.
