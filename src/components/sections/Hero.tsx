@@ -32,7 +32,12 @@ export function Hero() {
               {hero.title}
             </Eyebrow>
             <p className={styles.slogan}>
-              {hero.slogan.lead} <TypewriterWord words={hero.slogan.words} />
+              {hero.slogan.lead}{" "}
+              <TypewriterWord
+                words={hero.slogan.words}
+                stopLabel={hero.slogan.stopLabel}
+                stopClassName={styles.typewriterStop}
+              />
             </p>
             <p className={styles.subtitle}>{hero.subtitle}</p>
             <WhatsAppLink location="hero" size="lg" block>

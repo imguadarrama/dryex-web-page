@@ -42,16 +42,54 @@
   }
 }
 
-/* Guarded: globals.css shortens every animation under reduced motion, which
-   would make the caret flicker. Absolute so it never widens the slot. */
-@media (prefers-reduced-motion: no-preference) {
-  .stage:not([data-done]) .typed::after {
-    content: "";
-    position: absolute;
-    inset-block: 0.1em;
-    inset-inline-start: calc(100% + 0.06em);
-    width: 0.07em;
-    background: currentColor;
-    animation: blink 1s steps(1) infinite;
+/* Only while running (never under reduced motion). Absolute so it never widens the slot. */
+.stage[data-running] .typed::after {
+  content: "";
+  position: absolute;
+  inset-block: 0.1em;
+  inset-inline-start: calc(100% + 0.06em);
+  width: 0.07em;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Programmatic focus target only (after the stop button unmounts). */
+.root:focus {
+  outline: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Quiet on purpose: a small translucent circle, with the full tap target kept by
+   the invisible ::after. The parent places it via `stopClassName`. */
+.stop {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: calc(var(--tap-target) - var(--space-4));
+  height: calc(var(--tap-target) - var(--space-4));
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  animation: fade-in 0.4s ease-out;
+  transition: color 0.15s ease;
+}
+
+.stop::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--space-2) * -1);
+}
+
+@media (hover: hover) {
+  .stop:hover {
+    color: var(--color-text);
   }
 }

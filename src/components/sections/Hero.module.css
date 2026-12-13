@@ -58,6 +58,12 @@
   text-wrap: balance;
 }
 
+/* The typewriter's stop button: tucked in the card's top corner, away from the text. */
+.typewriterStop {
+  inset-block-start: var(--space-4);
+  inset-inline-end: var(--space-4);
+}
+
 .subtitle {
   max-width: 36rem;
   margin-bottom: var(--space-2);
@@ -148,6 +154,11 @@
 
   .content {
     justify-items: start;
+  }
+
+  .typewriterStop {
+    inset-block-start: var(--space-6);
+    inset-inline-end: var(--space-6);
   }
 }
 

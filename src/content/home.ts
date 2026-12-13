@@ -19,6 +19,7 @@ export const hero = {
     lead: "Creamos espacios en los que disfrutas",
     // Typewriter rotation; the first word is the main one (shown first and last).
     words: ["habitar", "convivir", "descansar", "estar"],
+    stopLabel: "Detener animación",
   },
   subtitle:
     "Instalamos muros, plafones (cielos falsos) y remodelaciones con acabados profesionales. Trabajo limpio, a tiempo y con garantía.",
