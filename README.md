@@ -53,6 +53,27 @@ The Cloudflare project is **not** connected to Git; Actions does every deploy. D
 
 `npm run preview` builds and serves the Worker locally with `wrangler dev`. Response headers are configured in `public/_headers`.
 
+### Publishing a section
+
+The site goes live one section at a time. Every home section has a status in `src/config/release.ts`:
+
+- `"preview"` (draft): shown only on PR previews into `develop` and in `npm run dev`.
+- `"live"`: shown everywhere, production included.
+
+| Where | Sections shown |
+| --- | --- |
+| PR preview into `develop` | all (drafts included) |
+| Dev site (`develop`), PR preview into `main`, production | only `"live"` |
+| `npm run dev` | all |
+
+CI builds PR previews into `develop` with `NEXT_PUBLIC_RELEASE_STAGE=preview` and everything else with `production`. The dev site therefore shows exactly what production will after the next release, and `develop` is always safe to merge into `main`. A local `npm run build` (and `npm run preview`) defaults to `production`; set `NEXT_PUBLIC_RELEASE_STAGE=preview` to build every section.
+
+1. Build the section on a `feat/<section>` branch with status `"preview"` → PR into `develop` → review it on the PR preview URL → merge (it stays hidden on the dev site).
+2. When the copy and photos are final, open a PR that flips it to `"live"` (its preview shows it with the rest of the drafts) → merge into `develop` → check it on the dev site → PR `develop` → `main`.
+3. To unpublish, flip it back to `"preview"` and release again.
+
+Links to a section (header nav, hero project previews) and its JSON-LD disappear automatically while it's hidden.
+
 ## Tracking conversions (Google Tag Manager)
 
 Every WhatsApp click (including middle-click) pushes this to the `dataLayer`:
