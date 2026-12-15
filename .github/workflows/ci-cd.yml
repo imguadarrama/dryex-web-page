@@ -87,15 +87,16 @@ jobs:
           accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           command: ${{ steps.cmd.outputs.command }}
 
-      # Prefer the stable alias URL (pr-<n>-...) over the per-version one.
+      # PRs: the stable alias URL (pr-<n>-...). Pushes: the environment's public URL
+      # (Wrangler's deployment-url is "www.dryex.com.mx (custom domain)" in production).
       - name: Resolve URL
         id: url
         run: |
           alias_url=$(printf '%s' "$OUTPUT" | grep -oE 'Version Preview Alias URL: https://[^[:space:]]+' | awk '{print $NF}' || true)
-          echo "url=${alias_url:-$DEPLOYMENT_URL}" >> "$GITHUB_OUTPUT"
+          echo "url=${alias_url:-$SITE_URL}" >> "$GITHUB_OUTPUT"
         env:
           OUTPUT: ${{ steps.wrangler.outputs.command-output }}
-          DEPLOYMENT_URL: ${{ steps.wrangler.outputs.deployment-url }}
+          SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
 
   # Only this job gets write access, and only on PRs.
   comment:
