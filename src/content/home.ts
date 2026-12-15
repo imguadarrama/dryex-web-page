@@ -1,5 +1,5 @@
 import { siteConfig } from "@/config/site";
-import type { FaqItem, Feature, Highlight, Project, SectionHeading, TitledItem } from "./types";
+import type { FaqItem, Feature, Highlight, NavItem, Project, SectionHeading, TitledItem } from "./types";
 
 // Home page copy (es-MX). Draft: replace with the final texts.
 const city = siteConfig.address.locality;
@@ -170,10 +170,10 @@ export const finalCtaSection: SectionHeading = {
 };
 
 // Hrefs come from the section ids so renaming a section can't break the nav.
-export const navigation = [
-  { label: "Inicio", href: `/#${hero.id}` },
-  { label: "Servicios", href: `/#${servicesSection.id}` },
-  { label: "Proyectos", href: `/#${projectsSection.id}` },
-  { label: "Proceso", href: `/#${processSection.id}` },
-  { label: "Preguntas", href: `/#${faqSection.id}` },
-] as const;
+export const navigation: NavItem[] = [
+  { label: "Inicio", href: `/#${hero.id}`, section: "hero" },
+  { label: "Servicios", href: `/#${servicesSection.id}`, section: "services" },
+  { label: "Proyectos", href: `/#${projectsSection.id}`, section: "projects" },
+  { label: "Proceso", href: `/#${processSection.id}`, section: "process" },
+  { label: "Preguntas", href: `/#${faqSection.id}`, section: "faq" },
+];

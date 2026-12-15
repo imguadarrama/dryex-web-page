@@ -1,4 +1,5 @@
 import type { FeatureIconName } from "@/components/icons/FeatureIcon";
+import type { SectionKey } from "@/config/release";
 
 export interface SectionHeading {
   id: string;
@@ -36,4 +37,11 @@ export interface Project extends TitledItem {
 export interface FaqItem {
   question: string;
   answer: string;
+}
+
+export interface NavItem {
+  label: string;
+  href: string;
+  /** Hides the link while that section isn't published (src/config/release.ts). */
+  section: SectionKey;
 }

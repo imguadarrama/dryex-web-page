@@ -53,6 +53,21 @@ The Cloudflare project is **not** connected to Git; Actions does every deploy. D
 
 `npm run preview` builds and serves the Worker locally with `wrangler dev`. Response headers are configured in `public/_headers`.
 
+### Publishing a section
+
+The site goes live one section at a time. Every home section has a status in `src/config/release.ts`:
+
+- `"preview"`: shown on the dev site, PR previews and `npm run dev`; hidden in production.
+- `"live"`: shown everywhere.
+
+CI builds `main` with `NEXT_PUBLIC_RELEASE_STAGE=production` (only `"live"` sections) and everything else with `preview` (all sections), so `develop` is always safe to merge into `main`. A local `npm run build` defaults to `production`; set `NEXT_PUBLIC_RELEASE_STAGE=preview` to build every section.
+
+1. Build the section on a `feat/<section>` branch with status `"preview"` → PR into `develop` → review it on the preview URL, then on the dev site.
+2. When the copy and photos are final, open a PR that flips it to `"live"` → merge into `develop` → PR `develop` → `main`.
+3. To unpublish, flip it back to `"preview"` and release again.
+
+Links to a section (header nav, hero project previews) and its JSON-LD disappear automatically while it's hidden.
+
 ## Tracking conversions (Google Tag Manager)
 
 Every WhatsApp click (including middle-click) pushes this to the `dataLayer`:

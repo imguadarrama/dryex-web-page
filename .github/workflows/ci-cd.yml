@@ -30,11 +30,13 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       # Catches build and env-validation errors even when deploy is skipped (fork PRs).
+      # Production stage: proves the page builds with only the "live" sections.
       - name: Build
         run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://ci.example.com
           NEXT_PUBLIC_WHATSAPP_NUMBER: "525500000000"
+          NEXT_PUBLIC_RELEASE_STAGE: production
 
   deploy:
     needs: check
@@ -60,6 +62,8 @@ jobs:
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
           NEXT_PUBLIC_WHATSAPP_NUMBER: ${{ vars.NEXT_PUBLIC_WHATSAPP_NUMBER }}
           NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}
+          # Production renders only the "live" sections (src/config/release.ts); dev and PRs render all.
+          NEXT_PUBLIC_RELEASE_STAGE: ${{ github.event_name == 'push' && github.ref_name == 'main' && 'production' || 'preview' }}
 
       - name: Keep the dev site out of search engines
         if: github.event_name == 'pull_request' || github.ref_name == 'develop'

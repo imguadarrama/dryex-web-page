@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import type { ComponentType } from "react";
 import { faqs } from "@/content/home";
+import { isSectionVisible, type SectionKey } from "@/config/release";
 import { buildFaqJsonLd, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Hero } from "@/components/sections/Hero";
@@ -12,17 +14,27 @@ import { FinalCta } from "@/components/sections/FinalCta";
 
 export const metadata: Metadata = buildPageMetadata({ path: "/" });
 
+// Page order. Which ones render depends on their status in src/config/release.ts.
+const sections: [SectionKey, ComponentType][] = [
+  ["hero", Hero],
+  ["services", Services],
+  ["projects", Projects],
+  ["process", Process],
+  ["whyUs", WhyUs],
+  ["faq", Faq],
+  ["finalCta", FinalCta],
+];
+
 export default function HomePage() {
   return (
     <main>
-      <Hero />
-      <Services />
-      <Projects />
-      <Process />
-      <WhyUs />
-      <Faq />
-      <FinalCta />
-      <JsonLd data={buildFaqJsonLd(faqs)} />
+      {sections
+        .filter(([key]) => isSectionVisible(key))
+        .map(([key, Section]) => (
+          <Section key={key} />
+        ))}
+      {/* Structured data must describe content that's on the page. */}
+      {isSectionVisible("faq") && <JsonLd data={buildFaqJsonLd(faqs)} />}
     </main>
   );
 }
