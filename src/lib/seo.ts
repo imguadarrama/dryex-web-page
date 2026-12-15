@@ -58,7 +58,6 @@ export function buildLocalBusinessJsonLd() {
     url: siteConfig.url,
     image: `${siteConfig.url}${OG_IMAGE.url}`,
     telephone: `+${siteConfig.contact.whatsappNumber}`,
-    email: siteConfig.contact.email,
     address: {
       "@type": "PostalAddress",
       addressLocality: siteConfig.address.locality,

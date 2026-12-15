@@ -4,6 +4,8 @@ import type { FaqItem, Feature, Highlight, NavItem, Project, SectionHeading, Tit
 // Home page copy (es-MX). Draft: replace with the final texts.
 const city = siteConfig.address.locality;
 const photos = siteConfig.assets.photos;
+// "Saltillo, Ramos Arizpe y Arteaga"
+const serviceArea = new Intl.ListFormat(siteConfig.locale).format(siteConfig.areaServed);
 
 const heroHighlights: Highlight[] = [
   { label: "+30 años de experiencia", featured: true },
@@ -130,7 +132,7 @@ export const benefits: Feature[] = [
   { icon: "price", title: "Precio justo", description: "Cotizaciones claras, sin costos ocultos." },
   { icon: "clock", title: "Puntualidad", description: "Respetamos los tiempos de entrega acordados." },
   { icon: "clean", title: "Limpieza", description: "Protegemos tu espacio y retiramos los residuos." },
-  { icon: "shield", title: "Garantía", description: "Respaldamos nuestro trabajo por escrito." },
+  { icon: "shield", title: "Garantía", description: "Respaldamos la calidad de nuestro trabajo." },
 ];
 
 export const faqSection: SectionHeading = {
@@ -147,7 +149,7 @@ export const faqs: FaqItem[] = [
   {
     question: "¿Cuánto tiempo tarda la instalación?",
     answer:
-      "Depende del tamaño del proyecto. Un muro divisorio estándar suele quedar listo en 1 a 3 días.",
+      "Depende del tamaño del proyecto. Te damos el tiempo estimado junto con tu cotización.",
   },
   {
     question: "¿Ustedes ponen el material?",
@@ -155,11 +157,11 @@ export const faqs: FaqItem[] = [
   },
   {
     question: "¿En qué zonas trabajan?",
-    answer: `Trabajamos en ${siteConfig.areaServed.join(" y ")}.`,
+    answer: `Trabajamos en ${serviceArea}.`,
   },
   {
     question: "¿Ofrecen garantía?",
-    answer: "Sí. Todos nuestros trabajos incluyen garantía por escrito.",
+    answer: "Sí. Todos nuestros trabajos incluyen garantía.",
   },
 ];
 

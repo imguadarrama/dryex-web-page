@@ -1,5 +1,7 @@
 # Dryex
 
+Live site: https://www.dryex.com.mx
+
 Landing page for Dryex (drywall installation). Static site built with Next.js. Every CTA sends the visitor to WhatsApp for a quote.
 
 The site's UI copy is Spanish (es-MX) and lives in `src/content/`. Business data (name, URL, WhatsApp, address, assets) lives in `src/config/site.ts`.
@@ -91,6 +93,6 @@ In GTM:
 
 ## TODO
 
-- Real data in `src/config/site.ts` (city, service area, email) and the WhatsApp number.
+- Real job photos and texts for the projects section (`photos.projects` in `src/config/site.ts`, `projects` in `src/content/home.ts`) before setting it to `"live"`.
 - Final copy in `src/content/home.ts` (home sections) and `src/content/common.ts` (header, footer, CTAs, 404).
-- Replace `public/og-image.png`, `public/icon.svg` and `public/apple-touch-icon.png`.
+- Replace `public/icon.svg` and `public/apple-touch-icon.png`.
