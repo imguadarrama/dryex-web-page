@@ -49,7 +49,7 @@ The Cloudflare project is **not** connected to Git; Actions does every deploy. D
    - DNS: delete any `A`/`AAAA`/`CNAME` records for `www` and `@` left over from the registrar (keep `MX`/`TXT` for email). A custom domain can't be created while another record exists for that hostname.
    - The API token needs **Zone → Workers Routes: Edit** on this zone (the template's "All zones" covers it).
    - Apex → www: add a proxied `AAAA @ 100::` record and a Redirect Rule from the "Redirect from root to WWW" template (301).
-   - HTTPS: keep **SSL/TLS → Edge Certificates → Always Use HTTPS** on and the zone's HSTS toggle off (HSTS is sent from `public/_headers`).
+   - HTTPS (**SSL/TLS → Edge Certificates**): Always Use HTTPS on, Minimum TLS 1.2, and HSTS on (max-age 12 months; include subdomains, preload and No-Sniff off). HSTS lives only here because it must cover the apex redirect, which `public/_headers` never reaches; page headers stay in `public/_headers`.
 
 `npm run preview` builds and serves the Worker locally with `wrangler dev`. Response headers are configured in `public/_headers`.
 
