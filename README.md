@@ -29,7 +29,7 @@ The `out/` folder is served as [Workers static assets](https://developers.cloudf
 
 | Trigger | Environment | Worker | URL |
 | --- | --- | --- | --- |
-| Push to `main` | `production` | `dryex` | `https://dryex.<subdomain>.workers.dev` |
+| Push to `main` | `production` | `dryex` | `https://www.dryex.com.mx` (custom domain; `dryex.com.mx` redirects to www) |
 | Push to `develop` | `dev` | `dryex-dev` | `https://dryex-dev.<subdomain>.workers.dev` (noindex) |
 | Pull request | `dev` | `dryex-dev` (preview version) | `https://pr-<number>-dryex-dev.<subdomain>.workers.dev`, posted as a PR comment |
 
@@ -45,7 +45,10 @@ The Cloudflare project is **not** connected to Git; Actions does every deploy. D
    - `NEXT_PUBLIC_WHATSAPP_NUMBER`
    - `NEXT_PUBLIC_GTM_ID` (can be empty on `dev`)
 3. **GitHub → Settings → Secrets and variables → Actions** (repository level): secret `CLOUDFLARE_API_TOKEN`, variable `CLOUDFLARE_ACCOUNT_ID`.
-4. Once you buy the domain, attach it to the `dryex` Worker (Settings → Domains & Routes) and update `NEXT_PUBLIC_SITE_URL` in the `production` environment.
+4. **Domain `dryex.com.mx`** (zone on Cloudflare): the `www` custom domain is declared in `wrangler.jsonc` and created by the production deploy.
+   - DNS: delete any `A`/`AAAA`/`CNAME` records for `www` and `@` left over from the registrar (keep `MX`/`TXT` for email). A custom domain can't be created while another record exists for that hostname.
+   - The API token needs **Zone → Workers Routes: Edit** on this zone (the template's "All zones" covers it).
+   - Apex → www: add a proxied `AAAA @ 100::` record and a Redirect Rule from the "Redirect from root to WWW" template (301).
 
 `npm run preview` builds and serves the Worker locally with `wrangler dev`. Response headers are configured in `public/_headers`.
 
