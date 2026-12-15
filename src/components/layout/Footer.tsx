@@ -5,7 +5,7 @@ import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
 import styles from "./Footer.module.css";
 
 export function Footer() {
-  const { address, contact, areaServed, name, description } = siteConfig;
+  const { address, areaServed, name, description } = siteConfig;
 
   return (
     <footer className={styles.footer} data-tone="dark">
@@ -21,9 +21,6 @@ export function Footer() {
             </p>
             <p className={styles.muted}>
               {footer.serviceAreaLabel} {areaServed.join(", ")}
-            </p>
-            <p>
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>
             </p>
             <WhatsAppLink location="footer" variant="outline" block>
               {cta.primary}

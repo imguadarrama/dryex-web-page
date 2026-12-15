@@ -2,6 +2,8 @@
 
 # Dryex — landing page
 
+Live site: https://www.dryex.com.mx
+
 Lead-gen site for a drywall company: every CTA sends the visitor to WhatsApp for a quote.
 Next.js (App Router) + TypeScript + CSS Modules. Static export served as Cloudflare Workers static assets (`wrangler.jsonc`).
 
@@ -24,4 +26,4 @@ Next.js (App Router) + TypeScript + CSS Modules. Static export served as Cloudfl
 `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_RELEASE_STAGE` (set by CI: `preview` on PR previews into `develop`, `production` elsewhere). They're inlined at build time, so rebuild after changing them. `src/config/env.ts` validates them: production builds fail when the site URL or WhatsApp number (52 + 10 digits) is missing or malformed.
 
 ## Deploy
-GitHub Actions (`.github/workflows/ci-cd.yml`) deploys with Wrangler: `main` → `--env production` (Worker `dryex`; custom domain = host of the `production` environment's `NEXT_PUBLIC_SITE_URL`, passed as `--domain` by the workflow, never written in the repo; apex redirects to www via a Cloudflare Redirect Rule), `develop` → `--env dev` (`dryex-dev`, noindex), PRs → preview alias `pr-<n>` on `dryex-dev`. Env values come from the GitHub Environments `production` / `dev`. Don't connect the Cloudflare project to Git (double deploys).
+GitHub Actions (`.github/workflows/ci-cd.yml`) deploys with Wrangler: `main` → `--env production` (Worker `dryex`; custom domain = host of the `production` environment's `NEXT_PUBLIC_SITE_URL`, passed as `--domain` by the workflow, never hardcoded in code or the workflow, only mentioned in docs; apex redirects to www via a Cloudflare Redirect Rule), `develop` → `--env dev` (`dryex-dev`, noindex), PRs → preview alias `pr-<n>` on `dryex-dev`. Env values come from the GitHub Environments `production` / `dev`. Don't connect the Cloudflare project to Git (double deploys).
