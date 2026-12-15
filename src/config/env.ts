@@ -6,7 +6,7 @@
 
 const isProduction = process.env.NODE_ENV === "production";
 
-const DEV_SITE_URL = "https://dryex.pages.dev";
+const DEV_SITE_URL = "http://localhost:3000";
 const PLACEHOLDER_WHATSAPP = "525500000000";
 
 function fail(message: string): never {
@@ -20,7 +20,7 @@ function warn(message: string): void {
 function readSiteUrl(raw: string | undefined): string {
   const value = raw?.trim();
   if (!value) {
-    if (isProduction) fail("NEXT_PUBLIC_SITE_URL is required (e.g. https://dryex.pages.dev).");
+    if (isProduction) fail("NEXT_PUBLIC_SITE_URL is required (e.g. https://www.example.com).");
     return DEV_SITE_URL;
   }
 
@@ -69,8 +69,23 @@ function readGtmId(raw: string | undefined): string {
   return value;
 }
 
+export type ReleaseStage = "production" | "preview";
+
+// Which sections get rendered (src/config/release.ts): "production" shows only the
+// "live" ones, "preview" shows all. Defaults to "production" in builds so a missing
+// value hides drafts instead of publishing them.
+function readReleaseStage(raw: string | undefined): ReleaseStage {
+  const value = raw?.trim();
+  if (!value) return isProduction ? "production" : "preview";
+  if (value !== "production" && value !== "preview") {
+    fail(`NEXT_PUBLIC_RELEASE_STAGE must be "production" or "preview", got "${value}".`);
+  }
+  return value;
+}
+
 export const env = {
   siteUrl: readSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   whatsappNumber: readWhatsAppNumber(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER),
   gtmId: readGtmId(process.env.NEXT_PUBLIC_GTM_ID),
+  releaseStage: readReleaseStage(process.env.NEXT_PUBLIC_RELEASE_STAGE),
 } as const;

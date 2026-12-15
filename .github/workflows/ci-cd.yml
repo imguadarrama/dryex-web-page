@@ -1,0 +1,135 @@
+# Lint + typecheck on every push/PR, then deploy to Cloudflare Workers:
+#   push to main    -> production (Worker "dryex")
+#   push to develop -> dev        (Worker "dryex-dev", noindex)
+#   pull request    -> preview URL on the dev Worker (pr-<number>-dryex-dev...)
+# Only PR previews into develop render the "preview" (draft) sections; every other
+# build renders just the "live" ones, so the dev site shows what production will.
+name: CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      # Catches build and env-validation errors even when deploy is skipped (fork PRs).
+      # Production stage: proves the page builds with only the "live" sections.
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://ci.example.com
+          NEXT_PUBLIC_WHATSAPP_NUMBER: "525500000000"
+          NEXT_PUBLIC_RELEASE_STAGE: production
+
+  deploy:
+    needs: check
+    # Fork PRs get no secrets, so they can't deploy a preview.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    outputs:
+      url: ${{ steps.url.outputs.url }}
+    environment:
+      name: ${{ github.event_name == 'push' && github.ref_name == 'main' && 'production' || 'dev' }}
+      url: ${{ steps.url.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_WHATSAPP_NUMBER: ${{ vars.NEXT_PUBLIC_WHATSAPP_NUMBER }}
+          NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}
+          # Drafts only on PR previews into develop; the dev site mirrors production (src/config/release.ts).
+          NEXT_PUBLIC_RELEASE_STAGE: ${{ github.event_name == 'pull_request' && github.base_ref == 'develop' && 'preview' || 'production' }}
+
+      - name: Keep the dev site out of search engines
+        if: github.event_name == 'pull_request' || github.ref_name == 'develop'
+        run: |
+          printf '\n/*\n  X-Robots-Tag: noindex\n' >> out/_headers
+
+      - name: Pick Wrangler command
+        id: cmd
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            echo "command=versions upload --env dev --preview-alias pr-$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          elif [ "$ENVIRONMENT" = "production" ]; then
+            # The custom domain is the host of NEXT_PUBLIC_SITE_URL (the only place the domain is set).
+            host=${SITE_URL#*://}; host=${host%%/*}
+            echo "command=deploy --env production --domain $host" >> "$GITHUB_OUTPUT"
+          else
+            echo "command=deploy --env dev" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          EVENT: ${{ github.event_name }}
+          ENVIRONMENT: ${{ github.ref_name == 'main' && 'production' || 'dev' }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+
+      - name: Deploy to Cloudflare
+        id: wrangler
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          command: ${{ steps.cmd.outputs.command }}
+
+      # PRs: the stable alias URL (pr-<n>-...). Pushes: the environment's public URL
+      # (in production Wrangler's deployment-url is "<domain> (custom domain)", not a URL).
+      - name: Resolve URL
+        id: url
+        run: |
+          alias_url=$(printf '%s' "$OUTPUT" | grep -oE 'Version Preview Alias URL: https://[^[:space:]]+' | awk '{print $NF}' || true)
+          echo "url=${alias_url:-$SITE_URL}" >> "$GITHUB_OUTPUT"
+        env:
+          OUTPUT: ${{ steps.wrangler.outputs.command-output }}
+          SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+
+  # Only this job gets write access, and only on PRs.
+  comment:
+    needs: deploy
+    if: github.event_name == 'pull_request' && needs.deploy.outputs.url != ''
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@v9
+        env:
+          PREVIEW_URL: ${{ needs.deploy.outputs.url }}
+        with:
+          script: |
+            const marker = "<!-- cloudflare-preview -->";
+            const body = `${marker}\n**Preview:** ${process.env.PREVIEW_URL}\n\nCommit: ${context.payload.pull_request.head.sha}`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find((c) => c.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }

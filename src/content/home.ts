@@ -1,11 +1,10 @@
 import { siteConfig } from "@/config/site";
-import type { FaqItem, Feature, Highlight, Project, SectionHeading, TitledItem } from "./types";
+import type { FaqItem, Feature, Highlight, NavItem, Project, SectionHeading, TitledItem } from "./types";
 
 // Home page copy (es-MX). Draft: replace with the final texts.
 const city = siteConfig.address.locality;
 const photos = siteConfig.assets.photos;
 
-// The showcase animation in Hero.module.css is timed for 3 highlights: retune it if this changes.
 const heroHighlights: Highlight[] = [
   { label: "+30 años de experiencia", featured: true },
   { label: "Cotización sin costo" },
@@ -16,7 +15,12 @@ export const hero = {
   id: "inicio",
   // The <h1>: keeps the search keywords, shown small in the eyebrow.
   title: `Instalación de tablaroca y drywall en ${city}`,
-  slogan: "Creamos espacios en los que disfrutas habitar",
+  slogan: {
+    lead: "Creamos espacios en los que disfrutas",
+    // Typewriter rotation; the first word is the main one (shown first and last).
+    words: ["habitar", "convivir", "descansar", "estar"],
+    stopLabel: "Detener animación",
+  },
   subtitle:
     "Instalamos muros, plafones (cielos falsos) y remodelaciones con acabados profesionales. Trabajo limpio, a tiempo y con garantía.",
   highlights: heroHighlights,
@@ -166,10 +170,10 @@ export const finalCtaSection: SectionHeading = {
 };
 
 // Hrefs come from the section ids so renaming a section can't break the nav.
-export const navigation = [
-  { label: "Inicio", href: `/#${hero.id}` },
-  { label: "Servicios", href: `/#${servicesSection.id}` },
-  { label: "Proyectos", href: `/#${projectsSection.id}` },
-  { label: "Proceso", href: `/#${processSection.id}` },
-  { label: "Preguntas", href: `/#${faqSection.id}` },
-] as const;
+export const navigation: NavItem[] = [
+  { label: "Inicio", href: `/#${hero.id}`, section: "hero" },
+  { label: "Servicios", href: `/#${servicesSection.id}`, section: "services" },
+  { label: "Proyectos", href: `/#${projectsSection.id}`, section: "projects" },
+  { label: "Proceso", href: `/#${processSection.id}`, section: "process" },
+  { label: "Preguntas", href: `/#${faqSection.id}`, section: "faq" },
+];
