@@ -1,27 +1,26 @@
 import { env } from "./env";
 
 // Single source of truth for business data. Used by UI, metadata and JSON-LD.
-// TODO: replace placeholders (city, service area, email) with the real data.
 export const siteConfig = {
   name: "Dryex",
   url: env.siteUrl,
   locale: "es-MX",
   ogLocale: "es_MX",
-  title: "Dryex | Instalación de tablaroca y drywall",
+  title: "Dryex | Instalación de tablaroca y drywall en Saltillo",
   description:
-    "Instalación de muros, plafones y remodelaciones con tablaroca (drywall). Trabajo limpio, rápido y garantizado. Pide tu cotización gratis por WhatsApp.",
+    "Instalación de muros, plafones y remodelaciones con tablaroca (drywall) en Saltillo, Ramos Arizpe y Arteaga. Trabajo limpio y garantizado. Cotiza gratis por WhatsApp.",
   // Mirror --color-bg in globals.css (CSS and TS can't share values).
   themeColor: "#f3f1ef",
   backgroundColor: "#f3f1ef",
-  // Static files in /public (replace with real assets when available).
+  // Static files in /public.
   assets: {
     icon: "/icon.svg",
     appleIcon: "/apple-touch-icon.png",
     ogImage: "/og-image.png",
-    // TODO: placeholders. Replace with real Dryex photos (WebP/AVIF, same aspect ratio).
     photos: {
       hero: "/images/hero.webp", // 16:9
       process: "/images/process.webp", // 4:5
+      // TODO: placeholders. Replace with real Dryex photos (WebP/AVIF, same aspect ratio).
       projects: {
         partition: "/images/placeholders/project-partition.svg", // 3:4 portrait (cropped to 4:5 on phones)
         ceiling: "/images/placeholders/project-ceiling.svg",
@@ -32,7 +31,6 @@ export const siteConfig = {
   },
   contact: {
     whatsappNumber: env.whatsappNumber,
-    email: "contacto@dryex.mx",
   },
   address: {
     locality: "Saltillo",
