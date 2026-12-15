@@ -29,7 +29,7 @@ The `out/` folder is served as [Workers static assets](https://developers.cloudf
 
 | Trigger | Environment | Worker | URL |
 | --- | --- | --- | --- |
-| Push to `main` | `production` | `dryex` | `https://dryex.<subdomain>.workers.dev` |
+| Push to `main` | `production` | `dryex` | `NEXT_PUBLIC_SITE_URL` of the `production` environment (custom domain; the apex redirects to www) |
 | Push to `develop` | `dev` | `dryex-dev` | `https://dryex-dev.<subdomain>.workers.dev` (noindex) |
 | Pull request | `dev` | `dryex-dev` (preview version) | `https://pr-<number>-dryex-dev.<subdomain>.workers.dev`, posted as a PR comment |
 
@@ -41,11 +41,15 @@ The Cloudflare project is **not** connected to Git; Actions does every deploy. D
 
 1. **Cloudflare**: set up a workers.dev subdomain (Workers & Pages → Settings). Create an API token from the **Edit Cloudflare Workers** template, scoped to this account.
 2. **GitHub → Settings → Environments**: create `production` (deployment branches: `main` only) and `dev` (leave unrestricted; PR previews deploy from `refs/pull/*`). Add these **variables** to each:
-   - `NEXT_PUBLIC_SITE_URL`: that environment's URL from the table above
+   - `NEXT_PUBLIC_SITE_URL`: that environment's URL from the table above. In `production` it's the public `https://www.<domain>`; the workflow attaches its host to the Worker as the custom domain.
    - `NEXT_PUBLIC_WHATSAPP_NUMBER`
    - `NEXT_PUBLIC_GTM_ID` (can be empty on `dev`)
 3. **GitHub → Settings → Secrets and variables → Actions** (repository level): secret `CLOUDFLARE_API_TOKEN`, variable `CLOUDFLARE_ACCOUNT_ID`.
-4. Once you buy the domain, attach it to the `dryex` Worker (Settings → Domains & Routes) and update `NEXT_PUBLIC_SITE_URL` in the `production` environment.
+4. **Domain** (zone on Cloudflare): the production deploy creates the `www` custom domain from `NEXT_PUBLIC_SITE_URL` (`wrangler deploy --domain`).
+   - DNS: delete any `A`/`AAAA`/`CNAME` records for `www` and `@` left over from the registrar (keep `MX`/`TXT` for email). A custom domain can't be created while another record exists for that hostname.
+   - The API token needs **Zone → Workers Routes: Edit** on this zone (the template's "All zones" covers it).
+   - Apex → www: add a proxied `AAAA @ 100::` record and a Redirect Rule from the "Redirect from root to WWW" template (301).
+   - HTTPS (**SSL/TLS → Edge Certificates**): Always Use HTTPS on, Minimum TLS 1.2, and HSTS on (max-age 12 months; include subdomains, preload and No-Sniff off). HSTS lives only here because it must cover the apex redirect, which `public/_headers` never reaches; page headers stay in `public/_headers`.
 
 `npm run preview` builds and serves the Worker locally with `wrangler dev`. Response headers are configured in `public/_headers`.
 

@@ -20,7 +20,7 @@ function warn(message: string): void {
 function readSiteUrl(raw: string | undefined): string {
   const value = raw?.trim();
   if (!value) {
-    if (isProduction) fail("NEXT_PUBLIC_SITE_URL is required (e.g. https://dryex.example.workers.dev).");
+    if (isProduction) fail("NEXT_PUBLIC_SITE_URL is required (e.g. https://www.example.com).");
     return DEV_SITE_URL;
   }
 

@@ -1,7 +1,8 @@
 // Cloudflare Workers static assets: serves the `out/` folder from `next build`.
-// Deployed by .github/workflows/ci-cd.yml: `main` -> --env production (dryex),
-// `develop` -> --env dev (dryex-dev). The top level is only used by `wrangler dev`;
-// its name is not a real Worker so a bare `wrangler deploy` can't overwrite production.
+// Deployed by .github/workflows/ci-cd.yml: `main` -> --env production (dryex,
+// custom domain), `develop` -> --env dev (dryex-dev on workers.dev).
+// The top level is only used by `wrangler dev`; its name is not a real Worker so
+// a bare `wrangler deploy` can't overwrite production.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dryex-local",
@@ -12,10 +13,18 @@
   },
   "env": {
     "production": {
-      "name": "dryex"
+      "name": "dryex",
+      // Custom domain: CI passes `--domain <host of NEXT_PUBLIC_SITE_URL>` and Wrangler
+      // creates the DNS record and certificate. A deploy without --domain leaves it attached.
+      // The domain is the only public production URL (no duplicate site on workers.dev).
+      "workers_dev": false,
+      "preview_urls": false
     },
     "dev": {
-      "name": "dryex-dev"
+      "name": "dryex-dev",
+      // PR previews (`versions upload --preview-alias`) need workers.dev Preview URLs on.
+      "workers_dev": true,
+      "preview_urls": true
     }
   }
 }
