@@ -2,6 +2,8 @@
 #   push to main    -> production (Worker "dryex")
 #   push to develop -> dev        (Worker "dryex-dev", noindex)
 #   pull request    -> preview URL on the dev Worker (pr-<number>-dryex-dev...)
+# Only PR previews into develop render the "preview" (draft) sections; every other
+# build renders just the "live" ones, so the dev site shows what production will.
 name: CI/CD
 
 on:
@@ -62,8 +64,8 @@ jobs:
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
           NEXT_PUBLIC_WHATSAPP_NUMBER: ${{ vars.NEXT_PUBLIC_WHATSAPP_NUMBER }}
           NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}
-          # Production renders only the "live" sections (src/config/release.ts); dev and PRs render all.
-          NEXT_PUBLIC_RELEASE_STAGE: ${{ github.event_name == 'push' && github.ref_name == 'main' && 'production' || 'preview' }}
+          # Drafts only on PR previews into develop; the dev site mirrors production (src/config/release.ts).
+          NEXT_PUBLIC_RELEASE_STAGE: ${{ github.event_name == 'pull_request' && github.base_ref == 'develop' && 'preview' || 'production' }}
 
       - name: Keep the dev site out of search engines
         if: github.event_name == 'pull_request' || github.ref_name == 'develop'

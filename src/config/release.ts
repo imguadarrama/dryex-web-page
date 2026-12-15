@@ -1,8 +1,8 @@
 import { env } from "./env";
 
-// Gradual publishing: dev, PR previews and `npm run dev` render every section;
-// production renders only the "live" ones. New sections start as "preview";
-// flip one to "live" to publish it.
+// Gradual publishing: PR previews into develop and `npm run dev` render every
+// section; the dev site and production render only the "live" ones. New sections
+// start as "preview"; flip one to "live" to publish it.
 export type ReleaseStatus = "preview" | "live";
 
 export const sectionRelease = {
