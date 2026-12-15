@@ -71,13 +71,18 @@ jobs:
         run: |
           if [ "$EVENT" = "pull_request" ]; then
             echo "command=versions upload --env dev --preview-alias pr-$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          elif [ "$ENVIRONMENT" = "production" ]; then
+            # The custom domain is the host of NEXT_PUBLIC_SITE_URL (the only place the domain is set).
+            host=${SITE_URL#*://}; host=${host%%/*}
+            echo "command=deploy --env production --domain $host" >> "$GITHUB_OUTPUT"
           else
-            echo "command=deploy --env $ENVIRONMENT" >> "$GITHUB_OUTPUT"
+            echo "command=deploy --env dev" >> "$GITHUB_OUTPUT"
           fi
         env:
           EVENT: ${{ github.event_name }}
           ENVIRONMENT: ${{ github.ref_name == 'main' && 'production' || 'dev' }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
 
       - name: Deploy to Cloudflare
         id: wrangler
@@ -88,7 +93,7 @@ jobs:
           command: ${{ steps.cmd.outputs.command }}
 
       # PRs: the stable alias URL (pr-<n>-...). Pushes: the environment's public URL
-      # (Wrangler's deployment-url is "www.dryex.com.mx (custom domain)" in production).
+      # (in production Wrangler's deployment-url is "<domain> (custom domain)", not a URL).
       - name: Resolve URL
         id: url
         run: |
